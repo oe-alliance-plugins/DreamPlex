@@ -20,7 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from Components.config import config
 
 from . import _
 from .DP_View import DP_View
@@ -64,10 +63,6 @@ class DPS_ViewShows(DP_View):
 			self.changePoster = True
 			self.resetPoster = True
 			self.resetBackdrop = True
-
-			# if we are a show an if playtheme is enabled we start playback here
-			if config.plugins.dreamplex.playTheme.value and "theme" in self.details:
-				self.startThemePlayback()
 
 			if self.tagType != self.lastTagType:
 				self.hideMediaFunctions()

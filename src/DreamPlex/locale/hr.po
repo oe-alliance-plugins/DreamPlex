@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Preimenuj titlove u načinu Izravno lokalno"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit zatvara DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -188,7 +191,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 min"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % je najveća veličina koja stane."
 
@@ -240,6 +243,9 @@ msgstr "> Odbrojavanje do sljedećeg naslova"
 msgid "> Cover while music is playing"
 msgstr "> Omot tijekom glazbe"
 
+msgid "> DVD folders on the network drives"
+msgstr "> DVD mape na mrežnim pogonima"
+
 msgid "> Debug Mode"
 msgstr "> Debug način"
 
@@ -279,8 +285,14 @@ msgstr "> Izbornik servera"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Izbornici u 3D uz 3D filmove"
 
+msgid "> OK also shows the description"
+msgstr "> OK prikazuje i opis"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Reproduciraj glazbenu temu serija"
+
+msgid "> Play themes of films"
+msgstr "> Reproduciraj glazbenu temu filmova"
 
 msgid "> Player Temp Path"
 msgstr "> Privremena mapa playera"
@@ -341,6 +353,9 @@ msgstr "> Preskoči odjavnu špicu"
 
 msgid "> Skip the intro"
 msgstr "> Preskoči uvod"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Dijaprojekcija: vrijeme za svaku fotografiju"
 
 msgid "> Start with Filtermode"
 msgstr "> Pokreni u načinu filtra"
@@ -421,6 +436,9 @@ msgstr ">> Slika na zaslonu"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Veličina retka %d"
+
+msgid ">> Theme videos"
+msgstr ">> Tematski videozapisi"
 
 msgid ">> Times with seconds"
 msgstr ">> Vremena sa sekundama"
@@ -678,6 +696,9 @@ msgstr "Provjerava jesu li playeri, programi, mape i serveri spremni i instalira
 msgid "Choose the audio track"
 msgstr "Odaberi zvučni zapis"
 
+msgid "Choose the skin"
+msgstr "Odabir skina"
+
 msgid "Choose the subtitles"
 msgstr "Odaberi titlove"
 
@@ -753,6 +774,9 @@ msgstr "Trenutačno uključeno"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD reproduktor s izbornicima"
 
 msgid "Date"
 msgstr "Datum"
@@ -1038,6 +1062,9 @@ msgstr "U popisima se prikazuju samo vrijeme i datum, za ostalo se mora reproduc
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "U izborniku servera: što ste započeli i što je novo. Za sve vrste izbornika, a uz „kao u skinu“ samo ako skin ima mjesta za to."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "U playeru: prvo informacijska traka, sljedećim OK opis i glumci, zatim ništa."
+
 msgid "Info:"
 msgstr "Info:"
 
@@ -1252,6 +1279,9 @@ msgstr ""
 "\n"
 "Pritisnite EXIT za povratak."
 
+msgid "No preview"
+msgstr "Nema pregleda"
+
 msgid "No rating"
 msgstr "Bez ocjene"
 
@@ -1286,6 +1316,12 @@ msgstr "Ovdje se nema što učiniti."
 
 msgid "Nothing was found."
 msgstr "Ništa nije pronađeno."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK ili reprodukcija pokreće i zaustavlja dijaprojekciju dok je fotografija prikazana."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK prikazuje skinove s pregledom."
 
 msgid "OK: skip the credits"
 msgstr "OK: preskoči odjavnu špicu"
@@ -1330,6 +1366,9 @@ msgstr "Slobodno je samo %s. Obrišite spremljene slike ili odaberite drugu mapu
 
 msgid "Only .ts and .m2ts"
 msgstr "Samo .ts i .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Samo za DVD koji prijemnik pronađe prema mapiranjima poslužitelja. Sve ostale pretvara poslužitelj."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Samo ako je server pronašao to mjesto. Plex serveru je za to potreban Plex Pass."
@@ -1433,6 +1472,9 @@ msgstr "Playliste"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Reproducira streamove odabranim playerom. Za pojedini naslov izbor je u izborniku."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Reproducira glazbenu temu filma kad pokazivač ostane na njemu, ako je poslužitelj ima."
 
 msgid "Plays tv show themes automatically."
 msgstr "Automatski reproducira glazbene teme serija."
@@ -1722,6 +1764,9 @@ msgstr "Prikazuje popis korisnika kad se otvori ovaj server. Bez odabira se ne o
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Prikazuje odabrani naslov i ono što se reproducira, na velikim zaslonima s posterom. Ako je isključeno, odlučuje skin zaslona."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Prikazuje u popisima tematski videozapis naslova umjesto pozadine. Samo s Jellyfina i Embyja i ne u svakom skinu."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Prikazuje ih kad je film reproduciran do kraja i ne slijedi drugi naslov."
 
@@ -1800,8 +1845,11 @@ msgstr "Pokreće svaki popis u načinu filtra."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Pokreće se nakon ovog vremena bez pritiska tipke, prva tipka ga prekida. Ne tijekom reprodukcije."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Zaustavlja TV uživo. To je potrebno za glazbene teme serija (vidi postavke prikaza)."
+msgid "Stop live TV."
+msgstr "Zaustavlja TV uživo."
+
+msgid "Stop playback?"
+msgstr "Zaustaviti reprodukciju?"
 
 msgid "Storage"
 msgstr "Pohrana"
@@ -1967,6 +2015,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Pozadina poprima boje koje je server pronašao u slici naslova."
 
+msgid "The list of your titles looks like this."
+msgstr "Ovako izgleda popis vaših naslova."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Lokalni token za %s je spremljen."
@@ -2071,6 +2122,9 @@ msgstr "Nakon toga miruje."
 
 msgid "There are no favourites yet."
 msgstr "Još nema favorita."
+
+msgid "There are no images to remove."
+msgstr "Nema slika za brisanje."
 
 msgid "There are no lyrics for this song."
 msgstr "Nema teksta za ovu pjesmu."
@@ -2201,8 +2255,8 @@ msgstr "Koristiti Home korisnike?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Tražiti PIN za povratak na plex.tv korisnika?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Koristite ako imate m1v videozapise kao pozadine. Glazbene teme serija, brzo listanje i TV uživo u popisima tada su isključeni."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Koristite ako imate m1v videozapise kao pozadine. Glazbene teme, brzo listanje i TV uživo u popisima tada su isključeni."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Koristite ako ste zaštitili Plex server u njegovim postavkama."
@@ -2294,6 +2348,9 @@ msgstr "S putanjom ako postoji, npr. my.server.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Bez TV-a uživo iza izbornika zaslon uvijek postaje crn."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Bez prolaska kroz glavni izbornik, koji je tada zadnja stavka u izborniku ovog poslužitelja."
+
 msgid "Without this option we just print to console."
 msgstr "Bez ove opcije ispis ide samo u konzolu."
 
@@ -2325,6 +2382,9 @@ msgstr "kao u skinu"
 
 msgid "ask"
 msgstr "pitaj"
+
+msgid "ask first, then stop playback"
+msgstr "prvo pitaj, zatim zaustavi reprodukciju"
 
 msgid "automatically"
 msgstr "automatski"
@@ -2551,6 +2611,9 @@ msgstr "manji tekst"
 
 msgid "stop playback, return to library"
 msgstr "zaustavi reprodukciju, povratak u biblioteku"
+
+msgid "the main film, without menus"
+msgstr "glavni film, bez izbornika"
 
 msgid "turn filter mode off"
 msgstr "isključi način filtra"

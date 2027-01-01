@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Ondertitels hernoemen in de modus Direct lokaal"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit sluit DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -186,7 +189,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuut"
 
-#, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % is zo groot mogelijk."
 
@@ -238,6 +241,9 @@ msgstr "> Aftellen tot de volgende titel"
 msgid "> Cover while music is playing"
 msgstr "> Hoes tijdens muziek"
 
+msgid "> DVD folders on the network drives"
+msgstr "> Dvd-mappen op de netwerkstations"
+
 msgid "> Debug Mode"
 msgstr "> Debugmodus"
 
@@ -277,8 +283,14 @@ msgstr "> Servermenu"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menu's in 3D bij 3D-films"
 
+msgid "> OK also shows the description"
+msgstr "> OK toont ook de beschrijving"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Titelmuziek bij series afspelen"
+
+msgid "> Play themes of films"
+msgstr "> Titelmuziek bij films afspelen"
 
 msgid "> Player Temp Path"
 msgstr "> Tijdelijke map van de speler"
@@ -339,6 +351,9 @@ msgstr "> Aftiteling overslaan"
 
 msgid "> Skip the intro"
 msgstr "> Intro overslaan"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Diavoorstelling: tijd voor elke foto"
 
 msgid "> Start with Filtermode"
 msgstr "> Starten met filtermodus"
@@ -419,6 +434,9 @@ msgstr ">> Afbeelding op het display"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Grootte van regel %d"
+
+msgid ">> Theme videos"
+msgstr ">> Titelvideo's"
 
 msgid ">> Times with seconds"
 msgstr ">> Tijden met seconden"
@@ -676,6 +694,9 @@ msgstr "Controleren of de spelers, programma's, mappen en servers klaar zijn, en
 msgid "Choose the audio track"
 msgstr "Audiospoor kiezen"
 
+msgid "Choose the skin"
+msgstr "Skin kiezen"
+
 msgid "Choose the subtitles"
 msgstr "Ondertitels kiezen"
 
@@ -751,6 +772,9 @@ msgstr "Nu ingeschakeld"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "dvd-speler met de menu's"
 
 msgid "Date"
 msgstr "Datum"
@@ -1036,6 +1060,9 @@ msgstr "In lijsten worden alleen tijd en datum getoond, voor de andere moet er e
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "In het menu van een server: wat je bent begonnen en wat nieuw is. Voor alle menustijlen, bij 'zoals in de skin' alleen als de skin er plaats voor heeft."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "In de speler: eerst de infobalk, met de volgende OK beschrijving en cast, daarna niets."
+
 msgid "Info:"
 msgstr "Info:"
 
@@ -1250,6 +1277,9 @@ msgstr ""
 "\n"
 "Druk op EXIT om terug te gaan."
 
+msgid "No preview"
+msgstr "Geen voorbeeld"
+
 msgid "No rating"
 msgstr "Geen beoordeling"
 
@@ -1284,6 +1314,12 @@ msgstr "Hier hoef je niets te doen."
 
 msgid "Nothing was found."
 msgstr "Er is niets gevonden."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK of afspelen start en stopt de diavoorstelling terwijl een foto wordt getoond."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK toont de skins met een voorbeeld."
 
 msgid "OK: skip the credits"
 msgstr "OK: aftiteling overslaan"
@@ -1328,6 +1364,9 @@ msgstr "Er is maar %s vrij. Verwijder opgeslagen afbeeldingen of kies een andere
 
 msgid "Only .ts and .m2ts"
 msgstr "Alleen .ts en .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Alleen voor een dvd die de ontvanger via de toewijzingen van de server vindt. Alle andere worden door de server omgezet."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Alleen als de server het fragment heeft gevonden. Een Plex-server heeft daarvoor een Plex Pass nodig."
@@ -1431,6 +1470,9 @@ msgstr "Afspeellijsten"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Speelt streams af met de gekozen speler. Voor een afzonderlijke titel kun je in het menu kiezen."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Speelt de titelmuziek van een film als de cursor erop blijft staan en de server die heeft."
 
 msgid "Plays tv show themes automatically."
 msgstr "Speelt titelmuziek van series automatisch af."
@@ -1720,6 +1762,9 @@ msgstr "Toont de lijst met gebruikers als deze server wordt geopend. Zonder keuz
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Toont de gekozen titel en wat er wordt afgespeeld, op grote displays met de poster. Bij Uit bepaalt de skin van het display wat er te zien is."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Toont in de lijsten de titelvideo in plaats van de achtergrond. Alleen van Jellyfin en Emby en niet in elke skin."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Verschijnen als een film tot het einde is afgespeeld en er geen andere titel volgt."
 
@@ -1798,8 +1843,11 @@ msgstr "Start elke lijst in de filtermodus."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Start na deze tijd zonder toetsdruk, de eerste toets beëindigt hem. Niet tijdens het afspelen."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Stopt live-tv. De titelmuziek bij series, zie de instellingen van de weergaven, heeft dit nodig."
+msgid "Stop live TV."
+msgstr "Stopt live-tv."
+
+msgid "Stop playback?"
+msgstr "Afspelen stoppen?"
 
 msgid "Storage"
 msgstr "Opslag"
@@ -1965,6 +2013,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "De achtergrond krijgt de kleuren die de server in de afbeelding van de titel heeft gevonden."
 
+msgid "The list of your titles looks like this."
+msgstr "Zo ziet de lijst met je titels eruit."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Het lokale token van %s is opgeslagen."
@@ -2069,6 +2120,9 @@ msgstr "Daarna blijft de titel stilstaan."
 
 msgid "There are no favourites yet."
 msgstr "Er zijn nog geen favorieten."
+
+msgid "There are no images to remove."
+msgstr "Er zijn geen afbeeldingen om te verwijderen."
 
 msgid "There are no lyrics for this song."
 msgstr "Er is geen songtekst voor dit nummer."
@@ -2199,8 +2253,8 @@ msgstr "Home-gebruikers gebruiken?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Pincode vragen om terug te schakelen naar de plex.tv-gebruiker?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Gebruik dit als je m1v-video's als achtergronden hebt. Titelmuziek bij series, snel scrollen en live-tv in de lijsten zijn dan uitgeschakeld."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Gebruik dit als je m1v-video's als achtergronden hebt. Titelmuziek, snel scrollen en live-tv in de lijsten zijn dan uitgeschakeld."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Gebruik dit als je Plex-server aanmelding vereist."
@@ -2292,6 +2346,9 @@ msgstr "Met het pad als dat er is, bijv. mijn.server.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Zonder live-tv achter de menu's wordt het scherm altijd zwart."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Zonder de weg via het hoofdmenu, dat dan het laatste item in het menu van deze server is."
+
 msgid "Without this option we just print to console."
 msgstr "Zonder deze optie verschijnen de meldingen alleen in de console."
 
@@ -2323,6 +2380,9 @@ msgstr "zoals in de skin"
 
 msgid "ask"
 msgstr "vragen"
+
+msgid "ask first, then stop playback"
+msgstr "eerst vragen, dan afspelen stoppen"
 
 msgid "automatically"
 msgstr "automatisch"
@@ -2549,6 +2609,9 @@ msgstr "kleinere tekst"
 
 msgid "stop playback, return to library"
 msgstr "afspelen stoppen, terug naar bibliotheek"
+
+msgid "the main film, without menus"
+msgstr "de hoofdfilm, zonder menu's"
 
 msgid "turn filter mode off"
 msgstr "filtermodus uitschakelen"

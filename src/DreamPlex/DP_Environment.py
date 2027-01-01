@@ -24,6 +24,11 @@ from os import access, listdir, W_OK
 from os.path import exists, isdir, isfile, ismount, join, realpath
 from xml.etree import ElementTree
 
+try:
+	from enigma import clearPixmapCache
+except ImportError:  # OpenViX: keeps less, by the size of the pictures
+	clearPixmapCache = None
+
 from Components.config import config, ConfigSelection
 from Tools.Directories import resolveFilename, SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN
 
@@ -155,10 +160,17 @@ class Environment:
 				printl(f"skin {name} cannot be used: {problem}", self, "W")
 				self.skinProblem = _("The DreamPlex skin '%s' cannot be used, the default skin is shown instead.") % name + f"\n\n{problem}"
 			files = source if problem is None else self.getSkinFiles("default")
+			if skinLoader.isLoaded():
+				self.freePictures()
 			self.useSkin(files)
 			skinLoader.load(files[0], getSkinResolution(), getBoxResolution())
 			registerPlexFonts()
 			self.loadedSkin = wanted if problem is None else None
+
+	def freePictures(self):
+		"""enigma2 keeps the last 256 pictures: after some skins the graphics chip had no memory left, and the background was missing."""
+		if clearPixmapCache is not None:
+			clearPixmapCache()
 
 	def useSkin(self, files):
 		params = ElementTree.parse(files[1])
@@ -196,7 +208,7 @@ class Environment:
 		printl(f"version: {__version__}", self, "I")
 		printl(f"box: {getBoxInformation()}", self, "I")
 		printl(f"resolution: {getBoxResolution()} skin of the box: {resolveFilename(SCOPE_CURRENT_SKIN)}", self, "I")
-		for name in ("boxName", "playerService", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
+		for name in ("boxName", "playerService", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "playThemeMovies", "themeVideos", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
 			printl(f"{name}: {getattr(config.plugins.dreamplex, name).value}", self, "I")
 
 

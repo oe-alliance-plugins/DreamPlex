@@ -42,6 +42,7 @@ from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_Shade import shade
 from .DP_SkinLook import skinLook
+from .DP_Theme import PlaysThemes
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
@@ -113,7 +114,7 @@ class PictureFiles:
 
 	def getFile(self, plexInstance, data, kind, width, height):
 		"""The lists use the same names, so a poster of the same size is only loaded once."""
-		return join(config.plugins.dreamplex.mediafolderpath.value, f"{plexInstance.getServerName().lower()}_{data.get('ratingKey', 'temp')}_{kind}_{width}x{height}_v2.jpg")
+		return join(config.plugins.dreamplex.mediafolderpath.value, f"{plexInstance.getPicturePrefix()}_{data.get('ratingKey', 'temp')}_{kind}_{width}x{height}_v2.jpg")
 
 
 pictureFiles = PictureFiles()
@@ -211,7 +212,7 @@ class PlaysTitles:
 	def play(self, entries, index, libraryName, resume=False, extra=False, wantedPlayer=None):
 		from .DP_Player import DP_Player  # loads the whole info bar of enigma2, so only when something is played
 		serverConfig = Singleton().getPlexInstance().g_serverConfig
-		playbackMode = "1" if extra else self.playbackMode or serverConfig.playbackType.value
+		playbackMode = "0" if extra else self.playbackMode or serverConfig.playbackType.value
 		if self.wall is not None and self.autoPlayMode and not extra and len(entries) == 1:
 			titles = [x for x in self.wall.entries if x[1].get("tagType") == "Video"]
 			index = next((number for number, x in enumerate(titles) if x[1].get("ratingKey") == entries[0][1].get("ratingKey")), None)
@@ -252,7 +253,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions, PlaysThemes):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -338,6 +339,7 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 		self.groundTimer = eTimer()
 		self.groundTimer.callback.append(self.showGround)
 		self.onClose.append(self.groundTimer.stop)
+		self.onClose.append(self.leaveTheme)
 		for name in ("red", "green", "yellow", "blue"):
 			self[f"key_{name}"] = StaticText("")
 		DPH_Letters.__init__(self)
@@ -440,7 +442,7 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 			request = (self.entries[0][2] or {}).get("libraryRefreshURL")
 			if request:
 				fireAndForget(lambda: Singleton().getPlexInstance().send(request))
-			prefix = Singleton().getPlexInstance().getServerName().lower()
+			prefix = Singleton().getPlexInstance().getPicturePrefix()
 			ratingKeys = [x[1]["ratingKey"] for x in self.entries if "ratingKey" in x[1]]
 			self["status"].setText(_("Loading..."))
 			self["status"].show()
@@ -454,7 +456,7 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 	def keyDeletePictures(self):
 		"""Of the selected title, they are loaded again at once."""
 		if self.entries:
-			prefix = Singleton().getPlexInstance().getServerName().lower()
+			prefix = Singleton().getPlexInstance().getPicturePrefix()
 			StoredFiles(config.plugins.dreamplex.mediafolderpath.value, config.plugins.dreamplex.cachefolderpath.value).forgetTitles(prefix, [self.entries[self.index][1].get("ratingKey")])
 			self.page = -1
 			self.select(self.index)
@@ -541,6 +543,11 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 		self.showOnDisplay(data)
 		self.showKeyNames()  # watched or not
 		self.startGround()
+		if self.isLibrary:  # else the music of the screen before goes on
+			self.followTheme()
+
+	def getThemeData(self):
+		return self.entries[self.index][1] if self.entries else {}
 
 	def startGround(self):
 		"""Not for each title that is passed on the way."""
@@ -1117,13 +1124,15 @@ class DPS_TitleInfo(Screen):
 	def __init__(self, session, data):
 		Screen.__init__(self, session)
 		self.data = data
+		self.isOkPressed = False
 		for name, text in (("title", titleTexts.getName(data)), ("info", titleTexts.getInfo(data)), ("tagline", data.get("tagline", "")), ("people", titleTexts.getPeople(data))):
 			self[name] = Label(text)
 		self["summary"] = ScrollLabel(data.get("summary") or data.get("parentSummary", ""))
 		self["poster"] = Pixmap()
 		self["actions"] = ActionMap(["DPS_TitleInfo", "OkCancelActions", "DirectionActions"], {
 			"close": self.close,
-			"ok": self.close,
+			"okPressed": self.okPressed,
+			"okReleased": self.okReleased,
 			"cancel": self.close,
 			"up": self["summary"].pageUp,
 			"down": self["summary"].pageDown,
@@ -1133,6 +1142,14 @@ class DPS_TitleInfo(Screen):
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.loadPoster)
 		self.onClose.append(self.pictures.close)
+
+	def okPressed(self):
+		self.isOkPressed = True
+
+	def okReleased(self):
+		"""The player opens its info bar with the release of OK, it must not get that one. And the one of the OK that opened this screen does not close it."""
+		if self.isOkPressed:
+			self.close()
 
 	def loadPoster(self):
 		size = self["poster"].instance.size()

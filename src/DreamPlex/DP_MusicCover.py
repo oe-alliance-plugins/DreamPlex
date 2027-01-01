@@ -101,7 +101,7 @@ class DPS_MusicCover(Screen):
 		address = data.get("parentThumb") or data.get("thumb", "")
 		size = int(self.COVER * self.factor)
 		number = data.get("parentRatingKey") if data.get("parentThumb") else data.get("ratingKey")
-		wanted = join(config.plugins.dreamplex.mediafolderpath.value, f"{plex.getServerName().lower()}_{number}_poster_{size}x{size}_v2.jpg")
+		wanted = join(config.plugins.dreamplex.mediafolderpath.value, f"{plex.getPicturePrefix()}_{number}_poster_{size}x{size}_v2.jpg")
 		if wanted != self.wanted:
 			self.wanted = wanted
 			self["cover"].hide()

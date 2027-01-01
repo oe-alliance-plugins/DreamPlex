@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Nimeä tekstitykset uudelleen suorassa paikallisessa toistossa"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit sulkee DreamPlexin"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -186,7 +189,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuutti"
 
-#, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % ilmaisee suurimman mahdollisen koon."
 
@@ -238,6 +241,9 @@ msgstr "> Lähtölaskenta seuraavaan nimikkeeseen"
 msgid "> Cover while music is playing"
 msgstr "> Kansikuva musiikin aikana"
 
+msgid "> DVD folders on the network drives"
+msgstr "> DVD-kansiot verkkoasemilla"
+
 msgid "> Debug Mode"
 msgstr "> Debug-tila"
 
@@ -277,8 +283,14 @@ msgstr "> Palvelimen valikko"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Valikot 3D:nä 3D-elokuvissa"
 
+msgid "> OK also shows the description"
+msgstr "> OK näyttää myös kuvauksen"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Toista sarjojen tunnusmusiikki"
+
+msgid "> Play themes of films"
+msgstr "> Toista elokuvien tunnusmusiikki"
 
 msgid "> Player Temp Path"
 msgstr "> Soittimen väliaikaiskansio"
@@ -339,6 +351,9 @@ msgstr "> Ohita lopputekstit"
 
 msgid "> Skip the intro"
 msgstr "> Ohita intro"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Diaesitys: kunkin kuvan aika"
 
 msgid "> Start with Filtermode"
 msgstr "> Aloita suodatustilassa"
@@ -419,6 +434,9 @@ msgstr ">> Kuva näytöllä"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Rivin %d koko"
+
+msgid ">> Theme videos"
+msgstr ">> Tunnusvideot"
 
 msgid ">> Times with seconds"
 msgstr ">> Ajat sekunteineen"
@@ -676,6 +694,9 @@ msgstr "Tarkista, ovatko soittimet, ohjelmat, kansiot ja palvelimet valmiina, ja
 msgid "Choose the audio track"
 msgstr "Valitse ääniraita"
 
+msgid "Choose the skin"
+msgstr "Valitse ulkoasu"
+
 msgid "Choose the subtitles"
 msgstr "Valitse tekstitys"
 
@@ -751,6 +772,9 @@ msgstr "Nyt käytössä"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-soitin valikoineen"
 
 msgid "Date"
 msgstr "Päivämäärä"
@@ -1036,6 +1060,9 @@ msgstr "Listoissa näkyvät vain kellonaika ja päivämäärä, muut vaativat to
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "Palvelimen valikossa: mitä olet aloittanut ja mitä uutta on. Kaikille valikkotyyleille, mutta valinnalla 'kuten ulkoasussa' vain, jos ulkoasussa on sille paikka."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "Soittimessa: ensin tietopalkki, seuraavalla OK:lla kuvaus ja näyttelijät, sitten ei mitään."
+
 msgid "Info:"
 msgstr "Tiedot:"
 
@@ -1250,6 +1277,9 @@ msgstr ""
 "\n"
 "Palaa painamalla EXIT."
 
+msgid "No preview"
+msgstr "Ei esikatselua"
+
 msgid "No rating"
 msgstr "Ei arvosanaa"
 
@@ -1284,6 +1314,12 @@ msgstr "Täällä ei ole mitään tehtävää."
 
 msgid "Nothing was found."
 msgstr "Mitään ei löytynyt."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK tai toisto käynnistää ja pysäyttää diaesityksen, kun kuva on näkyvissä."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK näyttää ulkoasut esikatselun kanssa."
 
 msgid "OK: skip the credits"
 msgstr "OK: ohita lopputekstit"
@@ -1328,6 +1364,9 @@ msgstr "Vapaata tilaa on vain %s. Poista tallennettuja kuvia tai valitse toinen 
 
 msgid "Only .ts and .m2ts"
 msgstr "Vain .ts ja .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Vain DVD-levyille, jotka vastaanotin löytää palvelimen kohdistusten avulla. Palvelin muuntaa kaikki muut."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Vain jos palvelin on löytänyt kohdan. Plex-palvelin tarvitsee siihen Plex Passin."
@@ -1431,6 +1470,9 @@ msgstr "Soittolistat"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Toistaa suoratoistot valitulla soittimella. Yksittäiselle nimikkeelle soittimen voi valita valikosta."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Toistaa elokuvan tunnusmusiikin, kun kohdistin pysähtyy sen kohdalle, jos palvelimella on sellainen."
 
 msgid "Plays tv show themes automatically."
 msgstr "Toistaa sarjojen tunnusmusiikin automaattisesti."
@@ -1720,6 +1762,9 @@ msgstr "Näyttää käyttäjälistan, kun tämä palvelin avataan. Ilman valinta
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Näyttää valitun ja toistettavan nimikkeen, suurilla näytöillä myös julisteen. Jos asetus on pois päältä, sisällön määrää näytön ulkoasu."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Näyttää luetteloissa nimikkeen tunnusvideon taustakuvan tilalla. Vain Jellyfinistä ja Embystä, eikä kaikissa skineissä."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Näytetään, kun elokuva on katsottu loppuun eikä toista nimikettä seuraa."
 
@@ -1798,8 +1843,11 @@ msgstr "Avaa jokaisen medianäkymän suodatustilassa."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Käynnistyy tämän ajan kuluttua ilman näppäimen painallusta, ensimmäinen näppäin lopettaa sen. Ei toiston aikana."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Pysäyttää live-TV:n. Sarjojen tunnusmusiikki (katso näkymien asetukset) vaatii tämän."
+msgid "Stop live TV."
+msgstr "Pysäyttää live-TV:n."
+
+msgid "Stop playback?"
+msgstr "Lopetetaanko toisto?"
 
 msgid "Storage"
 msgstr "Tallennustila"
@@ -1965,6 +2013,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Tausta saa värit, jotka palvelin on löytänyt nimikkeen kuvasta."
 
+msgid "The list of your titles looks like this."
+msgstr "Tältä nimikkeidesi luettelo näyttää."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Paikallinen token on tallennettu: %s."
@@ -2069,6 +2120,9 @@ msgstr "Sen jälkeen se pysyy paikallaan."
 
 msgid "There are no favourites yet."
 msgstr "Suosikkeja ei vielä ole."
+
+msgid "There are no images to remove."
+msgstr "Poistettavia kuvia ei ole."
 
 msgid "There are no lyrics for this song."
 msgstr "Tälle kappaleelle ei ole sanoituksia."
@@ -2199,8 +2253,8 @@ msgstr "Käytä Home-käyttäjiä?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Vaaditaanko PIN-koodi, kun vaihdetaan takaisin plex.tv-käyttäjään?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Käytä tätä, jos taustakuvina on m1v-videoita. Sarjojen tunnusmusiikki, pikavieritys ja näkymien live-TV ovat silloin pois päältä."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Käytä tätä, jos taustakuvina on m1v-videoita. Tunnusmusiikki, pikavieritys ja näkymien live-TV ovat silloin pois päältä."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Käytä tätä, jos Plex-palvelin vaatii kirjautumisen."
@@ -2292,6 +2346,9 @@ msgstr "Myös polku, jos sellainen on, esim. oma.palvelin.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Ilman suoraa TV-lähetystä valikoiden takana näyttö muuttuu aina mustaksi."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Ilman päävalikkoa, joka on silloin tämän palvelimen valikon viimeinen kohta."
+
 msgid "Without this option we just print to console."
 msgstr "Ilman tätä asetusta viestit näkyvät vain konsolissa."
 
@@ -2323,6 +2380,9 @@ msgstr "kuten ulkoasussa"
 
 msgid "ask"
 msgstr "kysy"
+
+msgid "ask first, then stop playback"
+msgstr "kysy ensin, lopeta sitten toisto"
 
 msgid "automatically"
 msgstr "automaattisesti"
@@ -2549,6 +2609,9 @@ msgstr "pienempi teksti"
 
 msgid "stop playback, return to library"
 msgstr "lopeta toisto, palaa kirjastoon"
+
+msgid "the main film, without menus"
+msgstr "pääelokuva ilman valikoita"
 
 msgid "turn filter mode off"
 msgstr "lopeta suodatustila"

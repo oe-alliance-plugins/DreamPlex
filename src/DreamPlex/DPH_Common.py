@@ -823,6 +823,9 @@ class PlaybackClock:
 			self._base = self.getPosition()
 			self._mark = None
 
+	def isPaused(self):
+		return self._mark is None
+
 	def resume(self):
 		if self._mark is None:
 			self._mark = self._time()

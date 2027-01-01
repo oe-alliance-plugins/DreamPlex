@@ -25,8 +25,9 @@ from filecmp import cmp
 from glob import escape, glob
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from ntpath import split as splitWindowsPath
-from os.path import isfile, join, splitext
+from os.path import isdir, isfile, join, splitext
 from posixpath import split as splitPosixPath
+from re import split
 from shutil import copyfile
 from socket import gaierror
 from time import monotonic
@@ -36,6 +37,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from Components.config import config
 
 from . import _
+from .DP_Disc import discs
 from .DP_MenuEntries import Plugin
 from .DP_Players import players
 from .DPH_Common import boxSupportsHdr, getIpText, getMilliseconds, getSslContext, getUUID, getXmlContent, newPlaybackId, printError, printl2 as printl
@@ -54,6 +56,12 @@ class MediaLibrary:
 	only the methods, not the kind.
 	"""
 	DRAWS_TEXT_SUBTITLES = True  # the server draws them into a film that it converts
+	CONVERTS_DISCS = False
+	CONVERTS_UNKNOWN = False  # a trailer without a codec: Plex has none for those from the internet
+	KNOWN_PICTURES = {"h264", "hevc", "mpeg2video", "mpeg4", "vc1"}  # not AV1 and VP9, usual for trailers of YouTube
+	discKind = None  # DVD, Blu-ray or image, of the title that is about to play
+	localDisc = None  # (kind, path) where the receiver has it mounted
+	mainFilm = None  # of a DVD there that is played without its menus
 
 	# type of a library: name of the filter, plugin and row of the menu that it opens with
 	SECTION_KINDS = {
@@ -355,6 +363,14 @@ class MediaLibrary:
 
 		self.currentFile = myFile
 		self.currentType = myType
+		self.localDisc = self.mainFilm = None
+		self.discKind = self.getDiscKind(myFile)
+		if self.discKind:
+			localFile = self.findLocalDisc() if myType != "notsure" else None
+			if localFile is not None:
+				return localFile
+			if self.CONVERTS_DISCS:  # no player knows it as a stream
+				self.g_stream, self.g_transcode = "1", "true"
 
 		if self.g_stream == "0":  # the file itself, where the receiver has it mounted
 			localFile = self.findLocalFile() if myType != "notsure" else None
@@ -367,6 +383,25 @@ class MediaLibrary:
 			self.g_stream = "1"
 
 		return self.getContentUrl(server, partData["key"])
+
+	def getDiscKind(self, path):
+		return discs.getKindOfName(path)
+
+	def findLocalDisc(self):
+		"""Whoever wants a title converted gets it converted, for all others the disc itself is better than a stream."""
+		localFile = self.findLocalFile() if self.g_transcode != "true" else None
+		self.fallback = self.g_stream == "0" and not localFile
+		disc = localFile and discs.getDisc(localFile.partition(":")[2])
+		if disc and disc[0] == discs.DVD and isdir(disc[1]) and config.plugins.dreamplex.dvdPlayer.value == "film":
+			self.mainFilm = discs.getFilm(disc[1])
+		if self.mainFilm:
+			printl("the main film of the DVD is played", self, "I")
+		elif disc and discs.getModule(disc[0]):
+			self.localDisc = disc
+		else:
+			printl(f"no player for the disc {disc}" if disc else "the disc is not at the provided locations", self, "I")
+			localFile = None
+		return localFile
 
 	def findLocalFile(self):
 		"""@return: None if no mapping of this server leads to the file"""
@@ -399,7 +434,7 @@ class MediaLibrary:
 
 			# a Mac spells an umlaut with two characters, the others with one
 			for candidate in (localFile, unquote(localFile), normalize("NFC", localFile), normalize("NFD", localFile)):
-				if isfile(candidate):
+				if isfile(candidate) or (self.discKind and isdir(candidate)):
 					printl("Local file found, will use this", self, "I")
 					result = f"file:{candidate}"
 					break
@@ -451,6 +486,24 @@ class MediaLibrary:
 
 		return len(parts), parts, self.server
 
+	def openExtra(self, extraId, url):
+		"""
+		A trailer is a title of its own: without this the player had the length and
+		the resume point of the film. Not on the main loop.
+
+		@param url: address of the version that was chosen
+		"""
+		self.getMediaOptionsToPlay(extraId, url)
+		self.localDisc = self.mainFilm = self.discKind = None
+		self.g_playSessionID = newPlaybackId()
+		self.setSelectedVersion(next((x[7] for x in self.streams["parts"] if x[0] and x[0] in url), None))
+		self.setPlaybackType("1" if self.isExtraToConvert() else "0")
+
+	def isExtraToConvert(self):
+		"""For whoever wants everything converted, and a picture that many receivers can not show. Only the picture counts, so a small server has no work with most of them."""
+		codec = self.streams["pictures"].get(self.g_selectedMediaIndex or 0, {}).get("videoCodec")
+		return str(self.serverConfig_playbackType) == "1" or (codec not in self.KNOWN_PICTURES if codec else self.CONVERTS_UNKNOWN)
+
 	def isPictureConverted(self, version):
 		"""Whether the server makes a new picture of this version, as far as the settings tell. Only for the order of the versions."""
 		if self.g_transcode != "true":
@@ -477,19 +530,22 @@ class MediaLibrary:
 			self.g_playSessionID = newPlaybackId()
 
 		soundOnly = subtitleFile = foundForcedSubs = False
+		mainFilm = self.mainFilm if url.startswith("file:") and not isExtraData else None
 		serviceId, audioPosition = self.choosePlayer(isExtraData)
 		options = ""
 
 		if url.startswith("file:"):
 			printl("We are playing a local file", self, "D")
 			playurl = url.split(":", 1)[1]
-			if self.g_serverConfig.srtRenamingForDirectLocal.value:
+			if self.g_serverConfig.srtRenamingForDirectLocal.value and not self.localDisc and not mainFilm:
 				foundForcedSubs = self.copySubtitleFile(playurl)
 
 		else:
 			if self.g_transcode == "true":
 				printl("We will be transcoding the stream", self, "I")
 				playurl = self.transcode(myId, url)
+				if not playurl:
+					return None
 				serviceId = self.getPlayerForConverted(serviceId)
 			else:
 				soundOnly = not isExtraData and self.isSoundToConvert() and not players.canConvertSound(serviceId)
@@ -515,11 +571,13 @@ class MediaLibrary:
 
 		playerData = {
 			"playUrl": playurl,
-			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" and not isExtraData else "",
+			"mainFilm": mainFilm,
+			"disc": self.localDisc if url.startswith("file:") and not isExtraData else None,
+			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" else "",
 			"serviceId": serviceId,
 			"options": options,
-			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
-			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
+			"tracks": {} if isExtraData or mainFilm else {x: self.getTracks(x) for x in ("2", "3")},
+			"subtitlePosition": None if isExtraData or mainFilm else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
 			"hasSubtitleFile": bool(subtitleFile),
 			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
 			"server": self.server,
@@ -590,6 +648,18 @@ class MediaLibrary:
 	def getServerName(self):
 		return self.serverConfig_Name
 
+	def getPicturePrefix(self):
+		"""
+		What the names of the picture files of this server begin with. Two servers
+		may have the same name and titles with the same numbers, then the id of the
+		server is part of it. Any other server keeps the pictures that it has.
+		"""
+		prefix = self.serverConfig_Name.lower()
+		number = self.g_serverConfig.id.value
+		if any(str(x.name.value).lower() == prefix and x.id.value != number for x in config.plugins.dreamplex.Entries):
+			prefix = f"{prefix}-{number}"
+		return prefix
+
 	def isSoundToConvert(self):
 		"""The receiver plays the file, but its sound only on an AV receiver that takes DTS or TrueHD."""
 		return self.isConversionWanted() and players.isConvertible(self.getAudioCodec())
@@ -652,6 +722,13 @@ class MediaLibrary:
 				except OSError as e:
 					printl(f"subtitles can not be saved: {e}", self, "W")
 		return result
+
+	def getNameKey(self, name):
+		"""
+		To sort names as a PC does it. The servers leave out the "-" when they
+		sort, which puts "01a-30" before "01-22".
+		"""
+		return [int(x) if x.isdecimal() else x for x in split(r"([0-9]+)", name.casefold())]
 
 	def getFullListEntry(self, entryData, url, viewState=None):
 		if "ratingKey" in entryData:

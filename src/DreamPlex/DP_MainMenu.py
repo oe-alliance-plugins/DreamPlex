@@ -57,6 +57,7 @@ class DPS_MainMenu(ShowsKeys, ShowsServerStatus, DPH_Screen, DPH_HorizontalMenu,
 	nextExitIsQuit = True
 	plexInstance = None
 	selectionOverride = None
+	isAutostart = False  # the server was opened by itself, and not with OK
 
 	footerKeys = ("digits", "ok", "exit")
 
@@ -124,7 +125,8 @@ class DPS_MainMenu(ShowsKeys, ShowsServerStatus, DPH_Screen, DPH_HorizontalMenu,
 			self.wolTimer.stop()
 
 		# this is used to step in directly into a server when there is only one entry in the serverlist
-		if self.selectionOverride is not None:
+		self.isAutostart = self.selectionOverride is not None
+		if self.isAutostart:
 			selection = self.selectionOverride
 
 			# because we change the screen we have to unset the information to be able to return to main menu
@@ -344,11 +346,16 @@ class DPS_MainMenu(ShowsKeys, ShowsServerStatus, DPH_Screen, DPH_HorizontalMenu,
 
 		printl(f"the server answers: {isOnline}", self, "I")
 		if isOnline:
-			self.session.open(DPS_ServerMenu, self.g_serverConfig)
+			closesPlugin = self.isAutostart and self.g_serverConfig.exitClosesPlugin.value
+			self.session.openWithCallback(self.onServerClosed, DPS_ServerMenu, self.g_serverConfig, closesPlugin)
 		elif self.g_wolon and connectionType == "0":
 			self.showWakeMessage()
 		else:
 			self.showOfflineMessage()
+
+	def onServerClosed(self, isPluginClosed=False):
+		if isPluginClosed:
+			self.exit()
 
 	def startServerMenu(self, answer):
 		printl(f"answer: {answer}", self, "D")

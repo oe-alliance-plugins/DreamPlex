@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Μετονομασία υποτίτλων στην απευθείας τοπική λειτουργία"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Το Exit κλείνει το DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -186,7 +189,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 λεπτό"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "Το 100 % είναι το μέγιστο μέγεθος που χωράει."
 
@@ -238,6 +241,9 @@ msgstr "> Αντίστροφη μέτρηση για τον επόμενο τί�
 msgid "> Cover while music is playing"
 msgstr "> Εξώφυλλο κατά την αναπαραγωγή μουσικής"
 
+msgid "> DVD folders on the network drives"
+msgstr "> Φάκελοι DVD στις μονάδες δικτύου"
+
 msgid "> Debug Mode"
 msgstr "> Λειτουργία debug"
 
@@ -277,8 +283,14 @@ msgstr "> Μενού διακομιστή"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Μενού σε 3D με ταινίες 3D"
 
+msgid "> OK also shows the description"
+msgstr "> Το OK δείχνει και την περιγραφή"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Μουσική τίτλων στις σειρές"
+
+msgid "> Play themes of films"
+msgstr "> Μουσική τίτλων στις ταινίες"
 
 msgid "> Player Temp Path"
 msgstr "> Προσωρινός φάκελος του player"
@@ -339,6 +351,9 @@ msgstr "> Παράλειψη τίτλων τέλους"
 
 msgid "> Skip the intro"
 msgstr "> Παράλειψη εισαγωγής"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Προβολή διαφανειών: χρόνος για κάθε φωτογραφία"
 
 msgid "> Start with Filtermode"
 msgstr "> Έναρξη σε λειτουργία φίλτρου"
@@ -419,6 +434,9 @@ msgstr ">> Εικόνα στην οθόνη ενδείξεων"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Μέγεθος γραμμής %d"
+
+msgid ">> Theme videos"
+msgstr ">> Βίντεο τίτλων"
 
 msgid ">> Times with seconds"
 msgstr ">> Χρόνοι με δευτερόλεπτα"
@@ -676,6 +694,9 @@ msgstr "Έλεγχος αν τα player, τα προγράμματα, οι φά�
 msgid "Choose the audio track"
 msgstr "Επιλογή ροής ήχου"
 
+msgid "Choose the skin"
+msgstr "Επιλογή skin"
+
 msgid "Choose the subtitles"
 msgstr "Επιλογή υποτίτλων"
 
@@ -751,6 +772,9 @@ msgstr "Ενεργό αυτήν τη στιγμή"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "αναπαραγωγή DVD με τα μενού"
 
 msgid "Date"
 msgstr "Ημερομηνία"
@@ -1036,6 +1060,9 @@ msgstr "Στις λίστες εμφανίζονται μόνο ώρα και η
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "Στο μενού ενός διακομιστή: όσα ξεκινήσατε και ό,τι νέο υπάρχει. Για όλα τα είδη μενού, στο «όπως στο θέμα» μόνο αν το θέμα έχει χώρο για αυτό."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "Στο πρόγραμμα αναπαραγωγής: πρώτα η γραμμή πληροφοριών, με το επόμενο OK περιγραφή και ηθοποιοί, μετά τίποτα."
+
 msgid "Info:"
 msgstr "Πληροφορίες:"
 
@@ -1250,6 +1277,9 @@ msgstr ""
 "\n"
 "Πιέστε EXIT για επιστροφή."
 
+msgid "No preview"
+msgstr "Χωρίς προεπισκόπηση"
+
 msgid "No rating"
 msgstr "Χωρίς βαθμολογία"
 
@@ -1284,6 +1314,12 @@ msgstr "Δεν χρειάζεται κάτι εδώ."
 
 msgid "Nothing was found."
 msgstr "Δεν βρέθηκε τίποτα."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "Το OK ή η αναπαραγωγή ξεκινά και σταματά την προβολή διαφανειών όσο εμφανίζεται μια φωτογραφία."
+
+msgid "OK shows the skins with a preview."
+msgstr "Το OK εμφανίζει τα skin με προεπισκόπηση."
 
 msgid "OK: skip the credits"
 msgstr "OK: παράλειψη τίτλων τέλους"
@@ -1328,6 +1364,9 @@ msgstr "Απομένουν μόνο %s ελεύθερα. Διαγράψτε απ
 
 msgid "Only .ts and .m2ts"
 msgstr "Μόνο .ts και .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Μόνο για DVD που βρίσκει ο δέκτης μέσω των αντιστοιχίσεων του διακομιστή. Όλα τα άλλα τα μετατρέπει ο διακομιστής."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Μόνο αν ο διακομιστής έχει βρει το σημείο. Ένας διακομιστής Plex χρειάζεται Plex Pass για αυτό."
@@ -1431,6 +1470,9 @@ msgstr "Λίστες αναπαραγωγής"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Αναπαράγει τις ροές με το επιλεγμένο player. Για έναν μεμονωμένο τίτλο υπάρχει επιλογή στο μενού."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Αναπαράγει τη μουσική τίτλων μιας ταινίας όταν ο δείκτης μένει πάνω της, αν την έχει ο διακομιστής."
 
 msgid "Plays tv show themes automatically."
 msgstr "Αναπαράγει αυτόματα τη μουσική τίτλων των σειρών."
@@ -1720,6 +1762,9 @@ msgstr "Δείχνει τη λίστα χρηστών όταν ανοίγει α
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Δείχνει τον επιλεγμένο τίτλο και αυτόν που παίζει, σε μεγάλες οθόνες ενδείξεων με την αφίσα. Αν είναι κλειστό, αποφασίζει το θέμα της οθόνης ενδείξεων."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Δείχνει στις λίστες το βίντεο τίτλων αντί για το φόντο. Μόνο από Jellyfin και Emby και όχι σε κάθε skin."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Εμφανίζονται όταν μια ταινία έπαιξε ως το τέλος και δεν ακολουθεί άλλος τίτλος."
 
@@ -1798,8 +1843,11 @@ msgstr "Έναρξη κάθε προβολής σε λειτουργία φίλ�
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Ξεκινά μετά από αυτόν τον χρόνο χωρίς πάτημα πλήκτρου, το πρώτο πλήκτρο την τερματίζει. Όχι κατά την αναπαραγωγή."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Σταματά τη ζωντανή TV. Το χρειάζεται η μουσική τίτλων στις σειρές (δείτε τις ρυθμίσεις προβολών)."
+msgid "Stop live TV."
+msgstr "Σταματά τη ζωντανή TV."
+
+msgid "Stop playback?"
+msgstr "Διακοπή αναπαραγωγής;"
 
 msgid "Storage"
 msgstr "Χώρος"
@@ -1965,6 +2013,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Το φόντο παίρνει τα χρώματα που βρήκε ο διακομιστής στην εικόνα του τίτλου."
 
+msgid "The list of your titles looks like this."
+msgstr "Έτσι φαίνεται η λίστα των τίτλων σας."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Το τοπικό token του %s αποθηκεύτηκε."
@@ -2069,6 +2120,9 @@ msgstr "Μετά μένει ακίνητος."
 
 msgid "There are no favourites yet."
 msgstr "Δεν υπάρχουν ακόμη αγαπημένα."
+
+msgid "There are no images to remove."
+msgstr "Δεν υπάρχουν εικόνες για διαγραφή."
 
 msgid "There are no lyrics for this song."
 msgstr "Δεν υπάρχουν στίχοι για αυτό το τραγούδι."
@@ -2199,8 +2253,8 @@ msgstr "Χρήση χρηστών Home;"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Χρήση PIN για επιστροφή στον χρήστη του plex.tv;"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Χρησιμοποιήστε το αν έχετε βίντεο m1v ως φόντα. Τότε η μουσική τίτλων στις σειρές, η γρήγορη κύλιση και η ζωντανή TV στις προβολές είναι ανενεργές."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Χρησιμοποιήστε το αν έχετε βίντεο m1v ως φόντα. Τότε η μουσική τίτλων, η γρήγορη κύλιση και η ζωντανή TV στις προβολές είναι ανενεργές."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Χρησιμοποιήστε το αν ο διακομιστής Plex απαιτεί ταυτοποίηση."
@@ -2292,6 +2346,9 @@ msgstr "Με τη διαδρομή, αν υπάρχει, π.χ. my.server.net/je
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Χωρίς ζωντανή TV πίσω από τα μενού η οθόνη γίνεται πάντα μαύρη."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Χωρίς το κύριο μενού, που είναι τότε η τελευταία επιλογή στο μενού αυτού του διακομιστή."
+
 msgid "Without this option we just print to console."
 msgstr "Χωρίς αυτήν την επιλογή τα μηνύματα εμφανίζονται μόνο στην κονσόλα."
 
@@ -2323,6 +2380,9 @@ msgstr "όπως στο θέμα"
 
 msgid "ask"
 msgstr "ερώτηση"
+
+msgid "ask first, then stop playback"
+msgstr "πρώτα ερώτηση, μετά διακοπή αναπαραγωγής"
 
 msgid "automatically"
 msgstr "αυτόματα"
@@ -2549,6 +2609,9 @@ msgstr "μικρότερα γράμματα"
 
 msgid "stop playback, return to library"
 msgstr "διακοπή αναπαραγωγής, επιστροφή στη βιβλιοθήκη"
+
+msgid "the main film, without menus"
+msgstr "η κύρια ταινία, χωρίς μενού"
 
 msgid "turn filter mode off"
 msgstr "τέλος λειτουργίας φίλτρου"

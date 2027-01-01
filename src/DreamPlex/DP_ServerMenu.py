@@ -73,6 +73,7 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 
 	# rows, also before the first answer and when none comes: the keys work on it
 	g_serverDataMenu = []
+	closesPlugin = False
 	plexInstance = None
 	menuStep = 0  # how many steps we made, to restore the navigation data
 	isHomeUser = False
@@ -86,7 +87,8 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 	# same here: an answer for a screen already closed finds this None
 	pendingLoad = None
 
-	def __init__(self, session, g_serverConfig):
+	def __init__(self, session, g_serverConfig, closesPlugin=False):
+		"""@param closesPlugin: EXIT does not go to the main menu, which is an entry here then. Closes with True for it"""
 		DPH_Screen.__init__(self, session)
 		self.initKeys()
 		DPH_ScreenHelper.__init__(self)
@@ -98,6 +100,7 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 		self.currentIndexDict = {}  # menuStep: the row OK was pressed on
 
 		self.g_serverConfig = g_serverConfig
+		self.closesPlugin = closesPlugin
 		self.plexInstance = Singleton().getPlexInstance()
 		self.guiElements = getGuiElements()
 
@@ -212,8 +215,10 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 		self.libraryRows[self.menuStep] = rows
 		# lets save the menu to call it when cancel is pressed
 		self.g_serverDataMenu = libraryOrder.arrange(self.g_serverConfig, rows)
-		self["menu"].setList(self.g_serverDataMenu)
 		newTitles.start(self.plexInstance, self.g_serverDataMenu)
+		if self.closesPlugin and self.menuStep == 0:  # else nobody would get to the settings any more
+			self.g_serverDataMenu = [*self.g_serverDataMenu, (_("Main Menu"), Plugin.MENU_MAIN, "systemEntry")]
+		self["menu"].setList(self.g_serverDataMenu)
 		if self.hero is not None:
 			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenNames(self.g_serverConfig))
 		self["menu"].setIndex(0)
@@ -364,6 +369,10 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 			printl("still loading, OK ignored", self, "D")
 			return
 
+		if (self["menu"].getCurrent() or (None, None))[1] == Plugin.MENU_MAIN:
+			self.exit()
+			return
+
 		self.currentMenuDataDict[self.menuStep] = self.g_serverDataMenu
 
 		# EXIT brings the whole list back, also when only the entries of a letter are shown now
@@ -505,8 +514,8 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 		except AttributeError:
 			self["menu"].selectPrevious()
 
-	def exit(self):
-		self.close((True,))
+	def exit(self, isPluginClosed=False):
+		self.close(isPluginClosed)
 
 	def cancel(self):
 		if self.hero is not None and self.hero.select(False):
@@ -530,8 +539,8 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 			self["menu"].setIndex(self.currentIndexDict[self.menuStep])
 			self.setTitle(self.getMenuTitle(self.g_serverDataMenu))
 			self.refreshMenu()
-		else:
-			self.exit()
+		else:  # without a list there is no entry for the main menu either
+			self.exit(self.closesPlugin and bool(self.g_serverDataMenu))
 
 	def refreshMenu(self):
 		self.showKeys()

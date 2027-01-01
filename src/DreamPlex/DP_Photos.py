@@ -150,7 +150,6 @@ class DPS_Photo(Screen):
 		<widget name="text" position="20,670" size="1240,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00000000" borderColor="#00000000" borderWidth="2" transparent="1" zPosition="2" />
 	</screen>"""
 
-	SECONDS = 6
 	KEEP = 8  # files, a slide show would fill the disk with a whole album
 
 	def __init__(self, session, album, photos, index):
@@ -238,7 +237,7 @@ class DPS_Photo(Screen):
 
 	def startTimer(self):
 		if self.isRunning:
-			self.timer.start(self.SECONDS * 1000, True)
+			self.timer.start(int(config.plugins.dreamplex.photoSeconds.value) * 1000, True)
 
 	def toggleShow(self):
 		self.isRunning = not self.isRunning

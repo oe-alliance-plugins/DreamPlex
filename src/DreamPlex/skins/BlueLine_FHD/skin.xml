@@ -41,7 +41,7 @@
         {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 33)], "itemHeight": 60, "scrollbarMode": "showNever"}
       </convert>
     </widget>
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" size="1920,1080" zPosition="-3"  />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" size="1920,1080" zPosition="-3" alphatest="blend"  />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/head.svg" scale="1" position="0,0" size="1920,86" zPosition="0"  />
     <widget source="Title" render="Label" position="40,12" size="1100,62" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <widget source="global.CurrentTime" render="Label" position="1770,12" size="126,62" zPosition="4" font="OpenSans; 44" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
@@ -85,7 +85,7 @@
   <!-- DPS_About -->
   <screen name="DPS_About" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-1" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-1" size="1920,1080" alphatest="blend" />
       <!-- left content -->
     <widget name="leftText" zPosition="3" position="70,110" size="750,540" transparent="1" font="OpenSans;32" backgroundColor="background" foregroundColor="foreground" />
     <!-- right content -->
@@ -100,7 +100,7 @@
   <!-- DPS_Settings -->
   <screen name="DPS_Settings" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
@@ -118,7 +118,7 @@
   <!-- DPS_SystemCheck -->
   <screen name="DPS_SystemCheck" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <eLabel text="System check" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
     <!-- clock -->
@@ -134,7 +134,7 @@
   <!-- DPS_Server -->
   <screen name="DPS_Server" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- header -->
@@ -174,7 +174,7 @@
   <!-- DPS_ServerConfig -->
   <screen name="DPS_ServerConfig" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
@@ -199,7 +199,7 @@
   <!-- DPS_Mappings -->
   <screen name="DPS_Mappings" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
@@ -216,7 +216,7 @@
   <!-- DPS_PathSelector -->
   <screen name="DPS_PathSelector" resolution="1920,1080" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
@@ -235,7 +235,7 @@
   <!-- DPS_Users -->
   <screen name="DPS_Users" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
@@ -254,7 +254,7 @@
   <!-- DPS_Syncer -->
   <screen name="DPS_Syncer" resolution="1920,1080" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
     <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" zPosition="-2" size="1920,1080" alphatest="blend" />
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
@@ -281,7 +281,7 @@
         {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
       </convert>
     </widget>
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" size="1920,1080" zPosition="-3"  />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" size="1920,1080" zPosition="-3" alphatest="blend"  />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/head.svg" scale="1" position="0,0" size="1920,86" zPosition="0"  />
     <widget source="Title" render="Label" position="40,12" size="1100,62" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <widget source="global.CurrentTime" render="Label" position="1770,12" size="126,62" zPosition="4" font="OpenSans; 44" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
@@ -334,7 +334,7 @@
   </screen>
   <!-- DPS_ViewList -->
   <screen name="DPS_ViewList" resolution="1920,1080" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" size="1920,1080" zPosition="-5"  />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/background2.png" scale="1" position="0,0" size="1920,1080" zPosition="-5" alphatest="blend"  />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/veil.svg" scale="1" position="0,0" size="1920,1080" zPosition="-2" alphatest="blend" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueLine_FHD/images/head.svg" scale="1" position="0,0" size="1920,86" zPosition="0"  />
     <widget source="Title" render="Label" position="40,12" size="1100,62" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />

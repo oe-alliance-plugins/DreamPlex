@@ -26,7 +26,7 @@ from gettext import bindtextdomain, dgettext, dngettext, gettext
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 PluginLanguageDomain = "DreamPlex"
-__version__ = "3.0.1"
+__version__ = "3.0.2"
 
 
 # enigma2 calls Plugins() to read the plugin list before anything else of the

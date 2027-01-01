@@ -18,6 +18,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from . import _
+from .DP_Disc import discs
 from .DP_Players import players
 from .DPH_Common import printl2 as printl
 
@@ -27,6 +28,8 @@ class MediaBrowserPlayback:
 	What there is to play of a title of Jellyfin or Emby, how the player gets
 	it, and what the server hears of it. A part of MediaBrowserLibrary.
 	"""
+	CONVERTS_DISCS = True
+	CONVERTS_UNKNOWN = True  # Jellyfin has not looked into a new file yet
 	DRAWS_TEXT_SUBTITLES = False  # that takes minutes to start, the player gets the file
 
 	TEXT_SUBTITLES = {"srt": "srt", "subrip": "srt", "ass": "ass", "ssa": "ssa", "vtt": "vtt", "webvtt": "vtt", "mov_text": "srt", "text": "srt"}  # codec: the file to ask for
@@ -136,7 +139,8 @@ class MediaBrowserPlayback:
 		"""@return: address of the file as it is. The players of some receivers look at the ending"""
 		container = (source.get("Container") or "").split(",")[0]
 		ending = f".{ {'mpegts': 'ts', 'matroska': 'mkv', 'mov': 'mp4'}.get(container, container)}" if container.isalnum() else ""
-		return f"/{'Audio' if isTrack else 'Videos'}/{itemId}/stream{ending}?static=true&MediaSourceId={source.get('Id') or itemId}"
+		version = f"&MediaSourceId={source['Id']}" if source.get("Id") else ""  # Emby refuses one that it does not know
+		return f"/{'Audio' if isTrack else 'Videos'}/{itemId}/stream{ending}?static=true{version}"
 
 	def getVideoRange(self, source):
 		"""@return: "DV", "HDR10+", "HDR10", "HLG", or "" """
@@ -223,7 +227,7 @@ class MediaBrowserPlayback:
 		"""@return: list of (key, name for the choice, container, type, duration, ratingKey)"""
 		parts = []
 		for name in ("LocalTrailers", "SpecialFeatures"):
-			for item in self.read(self.doRequest(self.getUrl(self.getUserPath(f"/Items/{myId}/{name}"))), []):
+			for item in self.read(self.doRequest(self.getUrl(self.getUserPath(f"/Items/{myId}/{name}"), Fields="MediaSources")), []):  # else Emby leaves them out
 				kind = self.getNameOfExtra("trailer" if name == "LocalTrailers" else self.KIND_OF_EXTRA.get(item.get("ExtraType")))
 				label = f"{kind}: {item.get('Name') or ''}" if kind else item.get("Name") or ""
 				for source in item.get("MediaSources") or [{}]:
@@ -235,10 +239,16 @@ class MediaBrowserPlayback:
 	def getExtrasOfTitle(self, data):
 		return self.getMediaOptionsToPlay(data["ratingKey"], self.g_currentServer, myType="Video", loadExtraData=True)[1]
 
-	def getThemeUrl(self, data):
-		answer = self.ask(f"/Items/{data['ratingKey']}/ThemeMedia", UserId=self.userId, InheritFromParent="true")
-		song = next(iter((answer.get("ThemeSongsResult") or {}).get("Items") or []), None)
-		return self.appendTokenToUrl(self.getContentUrl(None, self.getStreamUrl(song["Id"], next(iter(song.get("MediaSources") or []), {}), isTrack=True))) if song else ""
+	def getTheme(self, data, withVideo=False):
+		"""@return: see PlexRequests.getTheme()"""
+		answer = self.ask(f"/Items/{data['ratingKey']}/ThemeMedia", UserId=self.userId, InheritFromParent="true", Fields="MediaSources")
+		for name, isTrack in (("ThemeVideosResult", False), ("ThemeSongsResult", True))[0 if withVideo else 1:]:
+			for item in (answer.get(name) or {}).get("Items") or []:
+				source = next(iter(item.get("MediaSources") or []), {})
+				codec = next((x.get("Codec") for x in source.get("MediaStreams") or [] if x.get("Type") == "Video"), None)
+				if isTrack or codec in self.KNOWN_PICTURES:  # it is not converted
+					return self.appendTokenToUrl(self.getContentUrl(None, self.getStreamUrl(item["Id"], source, isTrack=isTrack))), not isTrack
+		return "", False
 
 	# what the player gets
 
@@ -304,9 +314,22 @@ class MediaBrowserPlayback:
 			# subtitles for the player come back from the server with their path in another writing
 			url = url.replace("/master.m3u8?", "/main.m3u8?", 1)
 		else:
-			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}, it comes as it is", self, "W")
+			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}", self, "W")
+			if self.discKind:  # as it is it would be a black picture
+				self.lastError = self.lastError or _("The server can not read the file of this title.")
+				return ""
 		printl(f"address of the stream: {url}", self, "I")
 		return self.appendTokenToUrl(url)
+
+	def getDiscKind(self, path):
+		"""Emby has the kind of the disc in the container, Jellyfin has the kind of the video. A folder says nothing by its name."""
+		number = self.g_selectedMediaIndex or 0
+		source = self.versions[number] if number < len(self.versions) else {}
+		container = (source.get("Container") or "").lower()
+		kind = {"dvd": discs.DVD, "bluray": discs.BLURAY, "iso": discs.IMAGE}.get((source.get("VideoType") or "").lower())
+		if kind is None and container.startswith(("dvd", "bluray")):  # "dvdiso" is an image
+			kind = discs.DVD if container.startswith("dvd") else discs.BLURAY
+		return kind or super().getDiscKind(path)
 
 	def getAddressOfSource(self, url):
 		number = self.g_selectedMediaIndex or 0
@@ -330,13 +353,13 @@ class MediaBrowserPlayback:
 		data = super().playLibraryMedia(myId, url, isExtraData)
 		if data:
 			number = self.g_selectedMediaIndex or 0
-			source = self.versions[number] if not isExtraData and number < len(self.versions) else {}
+			source = self.versions[number] if number < len(self.versions) else {}
 			self.playing = data["playSessionID"], source.get("Id") or myId, "Transcode" if data["playbackType"] == "1" else "DirectPlay"
 		return data
 
 	# what the server hears
 
-	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None):
+	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None, hasFailed=False):
 		session, sourceId, method = getattr(self, "playing", (None, None, None))
 		body = {
 			"ItemId": ratingKey, "PlaySessionId": playSessionId, "PositionTicks": position * self.SECOND,
@@ -347,6 +370,7 @@ class MediaBrowserPlayback:
 		if state == "stopped":
 			self.reported.discard(playSessionId)
 			path = "/Sessions/Playing/Stopped"
+			body["Failed"] = hasFailed  # else a title whose length they do not know is watched now
 		elif playSessionId in self.reported:
 			body["EventName"] = "timeupdate"
 			path = "/Sessions/Playing/Progress"

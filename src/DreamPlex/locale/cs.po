@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -80,6 +80,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Přejmenovat titulky v režimu Direct Local"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit zavře DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -193,7 +196,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % je největší velikost, která se vejde."
 
@@ -245,6 +248,9 @@ msgstr "> Odpočet do dalšího titulu"
 msgid "> Cover while music is playing"
 msgstr "> Obal při přehrávání hudby"
 
+msgid "> DVD folders on the network drives"
+msgstr "> Složky DVD na síťových discích"
+
 msgid "> Debug Mode"
 msgstr "> Debug mód"
 
@@ -284,8 +290,14 @@ msgstr "> Menu serveru"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menu ve 3D u 3D filmů"
 
+msgid "> OK also shows the description"
+msgstr "> OK zobrazí i popis"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Přehrát  témata u TV seriálů"
+
+msgid "> Play themes of films"
+msgstr "> Přehrávat znělky filmů"
 
 msgid "> Player Temp Path"
 msgstr "> Složka pro přehrávač"
@@ -346,6 +358,9 @@ msgstr "> Přeskočit závěrečné titulky"
 
 msgid "> Skip the intro"
 msgstr "> Přeskočit úvod"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Prezentace: čas pro každou fotku"
 
 msgid "> Start with Filtermode"
 msgstr "> Spustit v režimu filtru"
@@ -426,6 +441,9 @@ msgstr ">> Obrázek na displeji"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Velikost řádku %d"
+
+msgid ">> Theme videos"
+msgstr ">> Úvodní videa"
 
 msgid ">> Times with seconds"
 msgstr ">> Časy se sekundami"
@@ -683,6 +701,9 @@ msgstr "Ověřit, zda jsou přehrávače, programy, složky a servery připraven
 msgid "Choose the audio track"
 msgstr "Vybrat zvukovou stopu"
 
+msgid "Choose the skin"
+msgstr "Výběr skinu"
+
 msgid "Choose the subtitles"
 msgstr "Vybrat titulky"
 
@@ -758,6 +779,9 @@ msgstr "Nyní zapnuto"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "přehrávač DVD s menu"
 
 msgid "Date"
 msgstr "Datum"
@@ -1043,6 +1067,9 @@ msgstr "V seznamech se zobrazí jen čas a datum, ostatní vyžadují přehráva
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "V menu serveru: co máte rozkoukané a co je nového. Pro všechny styly menu, u „podle skinu“ jen tehdy, když na to má skin místo."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "V přehrávači: nejprve informační lišta, dalším OK popis a obsazení, pak nic."
+
 msgid "Info:"
 msgstr "Info:"
 
@@ -1257,6 +1284,9 @@ msgstr ""
 "\n"
 "Zpět tlačítkem EXIT."
 
+msgid "No preview"
+msgstr "Bez náhledu"
+
 msgid "No rating"
 msgstr "Bez hodnocení"
 
@@ -1291,6 +1321,12 @@ msgstr "Zde není co dělat."
 
 msgid "Nothing was found."
 msgstr "Nic nebylo nalezeno."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK nebo přehrávání spustí a zastaví prezentaci, když je zobrazena fotka."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK zobrazí skiny s náhledem."
 
 msgid "OK: skip the credits"
 msgstr "OK: přeskočit závěrečné titulky"
@@ -1335,6 +1371,9 @@ msgstr "Volných je jen %s. Smažte uložené obrázky nebo vyberte jinou složk
 
 msgid "Only .ts and .m2ts"
 msgstr "Jen .ts a .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Pouze pro DVD, které přijímač najde podle mapování serveru. Všechna ostatní převádí server."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Jen pokud server dané místo našel. Server Plex k tomu potřebuje Plex Pass."
@@ -1438,6 +1477,9 @@ msgstr "Playlisty"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Přehrává streamy vybraným přehrávačem. Pro jednotlivý titul je volba v menu."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Přehraje znělku filmu, když na něm kurzor zůstane stát a server ji má."
 
 msgid "Plays tv show themes automatically."
 msgstr "Automaticky přehrává témata (znělky) seriálů."
@@ -1727,6 +1769,9 @@ msgstr "Při otevření tohoto serveru zobrazí seznam uživatelů. Bez výběru
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Zobrazí vybraný a přehrávaný titul, na velkých displejích i s plakátem. Při vypnutí rozhoduje skin displeje."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Ukazuje v seznamech úvodní video titulu místo pozadí. Jen z Jellyfin a Emby a ne v každém skinu."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Zobrazí je, když film dohrál do konce a nenásleduje další titul."
 
@@ -1805,8 +1850,11 @@ msgstr "Každý seznam se otevře v režimu filtru."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Spustí se po této době bez stisku tlačítka, první stisk ho ukončí. Ne během přehrávání."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Zastaví živou TV. Potřebují to znělky seriálů, viz nastavení zobrazení."
+msgid "Stop live TV."
+msgstr "Zastaví živou TV."
+
+msgid "Stop playback?"
+msgstr "Ukončit přehrávání?"
 
 msgid "Storage"
 msgstr "Úložiště"
@@ -1972,6 +2020,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Pozadí převezme barvy, které server našel v obrázku titulu."
 
+msgid "The list of your titles looks like this."
+msgstr "Takto vypadá seznam vašich titulů."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Místní token pro %s je uložen."
@@ -2076,6 +2127,9 @@ msgstr "Pak zůstane stát."
 
 msgid "There are no favourites yet."
 msgstr "Zatím tu nejsou žádné oblíbené."
+
+msgid "There are no images to remove."
+msgstr "Nejsou žádné obrázky ke smazání."
 
 msgid "There are no lyrics for this song."
 msgstr "K této písni není text."
@@ -2206,8 +2260,8 @@ msgstr "Použít uživatele Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Vyžadovat PIN pro přepnutí zpět na uživatele plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Použijte, pokud máte jako pozadí videa m1v. Znělky seriálů, rychlé rolování a živá TV v seznamech jsou pak vypnuté."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Použijte, pokud máte jako pozadí videa m1v. Znělky, rychlé rolování a živá TV v seznamech jsou pak vypnuté."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Použijte, pokud server Plex vyžaduje přihlášení."
@@ -2299,6 +2353,9 @@ msgstr "S cestou, pokud nějaká je, např. muj.server.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Bez živé TV za menu obrazovka vždy zčerná."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Bez cesty přes hlavní menu, které je pak poslední položkou v menu tohoto serveru."
+
 msgid "Without this option we just print to console."
 msgstr "Bez této volby se hlášení vypisují jen do konzole."
 
@@ -2330,6 +2387,9 @@ msgstr "podle skinu"
 
 msgid "ask"
 msgstr "zeptat se"
+
+msgid "ask first, then stop playback"
+msgstr "nejprve se zeptat, pak ukončit přehrávání"
 
 msgid "automatically"
 msgstr "automaticky"
@@ -2556,6 +2616,9 @@ msgstr "menší písmo"
 
 msgid "stop playback, return to library"
 msgstr "ukončit přehrávání, zpět do knihovny"
+
+msgid "the main film, without menus"
+msgstr "hlavní film bez menu"
 
 msgid "turn filter mode off"
 msgstr "vypnout režim filtru"

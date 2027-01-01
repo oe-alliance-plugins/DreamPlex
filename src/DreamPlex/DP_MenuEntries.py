@@ -46,6 +46,7 @@ class Plugin:
 	MENU_FILTER = 8
 	MENU_MIXED = 10
 	MENU_SERVERFILTER = 11
+	MENU_MAIN = 12
 
 	pid = None
 	name = None

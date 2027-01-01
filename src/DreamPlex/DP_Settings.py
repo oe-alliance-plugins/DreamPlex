@@ -101,13 +101,13 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Plugin Browser"), config.plugins.dreamplex.showInPlugins, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Extensions (blue key)"), config.plugins.dreamplex.showInExtensions, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
-		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. The themes of TV shows, see the settings for the views, need this.")))
+		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Keeps the lists of a Plex server to speed up a bit.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
 
 		# USERINTERFACE SETTINGS
 		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, ""))
-		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
+		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("OK shows the skins with a preview.") + " " + _("The new skin is used when the plugin is opened the next time.")))
 		styleHint = _("With the colours, pictures and font of the skin. All but the one of the skin show the TV.")
 		self.cfglist.append(getConfigListEntry(_("> Main menu"), config.plugins.dreamplex.mainMenuStyle, styleHint))
 		self.cfglist.append(getConfigListEntry(_("> Menu of a server"), config.plugins.dreamplex.serverMenuStyle, styleHint))
@@ -151,27 +151,24 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Show Seen/Unseen count in TvShows"), config.plugins.dreamplex.showUnSeenCounts, _("Calculate and show them for tv shows.")))
 		self.cfglist.append(getConfigListEntry(_("> Start with Filtermode"), config.plugins.dreamplex.startWithFilterMode, _("Start with filtermode in any media view.")))
 
-		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then.")))
-		# playing themes stops live tv for this reason we enable this only if live stops on startup is set
-		# also backdrops as video needs to turn off live tv
-		if config.plugins.dreamplex.stopLiveTvOnStartup.value:
-			# if backdrop videos are active we have to turn off theme playback
-			if config.plugins.dreamplex.useBackdropVideos.value:
-				config.plugins.dreamplex.playTheme.value = False
-			else:
-				self.cfglist.append(getConfigListEntry(_("> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
-		else:
-			# if the live startup stops is not set we have to turn off playtheme automatically
+		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then.")))
+		if config.plugins.dreamplex.useBackdropVideos.value:  # there is only one picture, and one player
 			config.plugins.dreamplex.playTheme.value = False
-
-		if config.plugins.dreamplex.useBackdropVideos.value:
+			config.plugins.dreamplex.playThemeMovies.value = False
 			config.plugins.dreamplex.fastScroll.value = False
 			config.plugins.dreamplex.liveTvInViews.value = False
 		else:
+			withThemes = config.plugins.dreamplex.playTheme.value or config.plugins.dreamplex.playThemeMovies.value
+			self.cfglist.append(getConfigListEntry(_("> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
+			self.cfglist.append(getConfigListEntry(_("> Play themes of films"), config.plugins.dreamplex.playThemeMovies, _("Plays the theme music of a film while the cursor rests on it, if the server has one.")))
+			if withThemes:
+				config.plugins.dreamplex.liveTvInViews.value = False
+				self.cfglist.append(getConfigListEntry(_(">> Theme videos"), config.plugins.dreamplex.themeVideos, _("Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin.")))
 			self.cfglist.append(getConfigListEntry(_("> Use fastScroll as default"), config.plugins.dreamplex.fastScroll, _("No update for additional information in media views to speed up.")))
-			if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
+			if not withThemes and not config.plugins.dreamplex.stopLiveTvOnStartup.value:
 				self.cfglist.append(getConfigListEntry(_("> Show live TV in views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Shows live TV while you go through your libraries.")))
 
+		self.cfglist.append(getConfigListEntry(_("> Slide show: time for each photo"), config.plugins.dreamplex.photoSeconds, _("OK or play starts and stops the slide show while a photo is shown.")))
 		self.cfglist.append(getConfigListEntry(_("> Load pictures of new titles in the background"), config.plugins.dreamplex.newTitles, _("When a server is opened: the 50 newest films and shows of each library, at most once an hour.")))
 
 		# PLAYER SETTINGS
@@ -183,11 +180,13 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))
 		self.cfglist.append(getConfigListEntry(_("> Similar titles after a film"), config.plugins.dreamplex.similarAtEnd, _("Shows them when a film was played to its end and no other title follows.")))
 		self.cfglist.append(getConfigListEntry(_("> Always show the whole picture"), config.plugins.dreamplex.wholePicture, _("Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV.")))
+		self.cfglist.append(getConfigListEntry(_("> DVD folders on the network drives"), config.plugins.dreamplex.dvdPlayer, _("Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server.")))
 		self.cfglist.append(getConfigListEntry(_("> Cover while music is playing"), config.plugins.dreamplex.musicCover, _("Shows the cover, the song, the artist and the album. Without it the screen stays black.")))
 		if threeD.getModes():
 			self.cfglist.append(getConfigListEntry(_("> Menus in 3D with 3D films"), config.plugins.dreamplex.threeD, _("Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself.")))
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
 		self.cfglist.append(getConfigListEntry(_("> Exit function in Player"), config.plugins.dreamplex.exitFunction, _("Specify what the exit button in the player should do.")))
+		self.cfglist.append(getConfigListEntry(_("> OK also shows the description"), config.plugins.dreamplex.okShowsInfo, _("In the player: first the info bar, with the next OK the description and cast, then nothing.")))
 
 		# DISPLAY SETTINGS
 		self.addDisplaySettings()
@@ -244,7 +243,9 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 					row = getattr(plexConfig, f"displayRow{number}")
 					rows.append((_(">> On the right, line %d") % number, row, _("In lists only time and date are shown, the others need a title that is playing.")))
 					if row.value != "none":
-						rows.append((_(">> Size of line %d") % number, getattr(plexConfig, f"displayRowSize{number}"), _("100 % is as large as it fits.")))
+						# xgettext:no-python-format
+						hint = _("100 % is as large as it fits.")
+						rows.append((_(">> Size of line %d") % number, getattr(plexConfig, f"displayRowSize{number}"), hint))
 				rows.append((_(">> Names above the times"), plexConfig.displayLabels, _("A small text above each line, e.g. Remaining.")))
 				rows.append((_(">> Alignment of the times"), plexConfig.displayAlign, ""))
 				rows.append((_(">> Lines between the times"), plexConfig.displayLines, ""))
@@ -287,8 +288,17 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			myType = next((x for x, y in self.getPaths().items() if y is cur[1]), None)
 			if myType is not None:
 				self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, cur[1].value, myType)
+			elif cur[1] is config.plugins.dreamplex.skin:
+				from .DP_SkinPreview import DPS_SkinPreview  # only loaded when somebody chooses a skin
+				self.session.openWithCallback(self.saveSkin, DPS_SkinPreview, [(x, cur[1].description[x]) for x in cur[1].choices], cur[1].value)
 			else:
 				self.keyOK()  # what the image does with it: on/off, the choices or the keyboard
+
+	def saveSkin(self, name):
+		if name is not None and name != config.plugins.dreamplex.skin.value:
+			config.plugins.dreamplex.skin.value = name
+			self.createSetup()
+			self._changed()
 
 	def savePathConfig(self, pathValue, myType):
 		printl(f"pathValue: {pathValue}", self, "D")

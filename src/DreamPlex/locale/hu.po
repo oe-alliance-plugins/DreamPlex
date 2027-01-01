@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Feliratok átnevezése közvetlen helyi módban"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Az Exit bezárja a DreamPlexet"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -186,7 +189,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 perc"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 %: a legnagyobb méret, amely elfér."
 
@@ -238,6 +241,9 @@ msgstr "> Visszaszámlálás a következő címig"
 msgid "> Cover while music is playing"
 msgstr "> Borító zenelejátszás közben"
 
+msgid "> DVD folders on the network drives"
+msgstr "> DVD-mappák a hálózati meghajtókon"
+
 msgid "> Debug Mode"
 msgstr "> Hibakeresési mód"
 
@@ -277,8 +283,14 @@ msgstr "> Szervermenü"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menük 3D-ben 3D-s filmeknél"
 
+msgid "> OK also shows the description"
+msgstr "> Az OK a leírást is mutatja"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Főcímzene lejátszása sorozatoknál"
+
+msgid "> Play themes of films"
+msgstr "> Főcímzene lejátszása filmeknél"
 
 msgid "> Player Temp Path"
 msgstr "> Lejátszó ideiglenes mappája"
@@ -339,6 +351,9 @@ msgstr "> Stáblista átugrása"
 
 msgid "> Skip the intro"
 msgstr "> Bevezető átugrása"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Diavetítés: az egyes fotók ideje"
 
 msgid "> Start with Filtermode"
 msgstr "> Indítás szűrő módban"
@@ -419,6 +434,9 @@ msgstr ">> Kép a kijelzőn"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> %d. sor mérete"
+
+msgid ">> Theme videos"
+msgstr ">> Főcímvideók"
 
 msgid ">> Times with seconds"
 msgstr ">> Idők másodpercekkel"
@@ -676,6 +694,9 @@ msgstr "Ellenőrzi, hogy a lejátszók, a programok, a mappák és a szerverek k
 msgid "Choose the audio track"
 msgstr "Hangsáv kiválasztása"
 
+msgid "Choose the skin"
+msgstr "Kinézet kiválasztása"
+
 msgid "Choose the subtitles"
 msgstr "Felirat kiválasztása"
 
@@ -751,6 +772,9 @@ msgstr "Jelenleg bekapcsolva"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-lejátszó a menükkel"
 
 msgid "Date"
 msgstr "Dátum"
@@ -1036,6 +1060,9 @@ msgstr "A listákban csak az idő és a dátum látszik, a többihez futó cím 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "A szerver menüjében: amit elkezdett, és ami új. Minden menüstílushoz, „kinézet szerint” esetén csak akkor, ha a kinézetben van hely hozzá."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "A lejátszóban: először az infósáv, a következő OK-ra a leírás és a szereplők, majd semmi."
+
 msgid "Info:"
 msgstr "Infó:"
 
@@ -1250,6 +1277,9 @@ msgstr ""
 "\n"
 "Vissza az EXIT gombbal."
 
+msgid "No preview"
+msgstr "Nincs előnézet"
+
 msgid "No rating"
 msgstr "Nincs értékelés"
 
@@ -1284,6 +1314,12 @@ msgstr "Itt nincs teendő."
 
 msgid "Nothing was found."
 msgstr "Nincs találat."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "Az OK vagy a lejátszás gomb elindítja és leállítja a diavetítést, amíg egy fotó látható."
+
+msgid "OK shows the skins with a preview."
+msgstr "Az OK előnézettel mutatja a kinézeteket."
 
 msgid "OK: skip the credits"
 msgstr "OK: stáblista átugrása"
@@ -1328,6 +1364,9 @@ msgstr "Csak %s szabad. Törölje a tárolt képeket, vagy válasszon másik map
 
 msgid "Only .ts and .m2ts"
 msgstr "Csak .ts és .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Csak olyan DVD-hez, amelyet a vevő a szerver hozzárendelései alapján megtalál. A többit a szerver alakítja át."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Csak ha a szerver megtalálta. Plex-szerver esetén ehhez Plex Pass szükséges."
@@ -1431,6 +1470,9 @@ msgstr "Lejátszási listák"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "A streameket a kiválasztott lejátszóval játssza le. Egyes címekhez a menüben lehet választani."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Lejátssza a film főcímzenéjét, ha a kurzor rajta marad, és a kiszolgálón van ilyen."
 
 msgid "Plays tv show themes automatically."
 msgstr "Automatikusan lejátssza a sorozatok főcímzenéjét."
@@ -1720,6 +1762,9 @@ msgstr "A szerver megnyitásakor megjeleníti a felhasználók listáját. Vála
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "A kijelölt és az éppen lejátszott címet mutatja, nagy kijelzőkön poszterrel. Kikapcsolva a kijelző kinézete határozza meg a tartalmat."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "A listákban a háttér helyett a cím főcímvideóját mutatja. Csak Jellyfinről és Embyről, és nem minden skinben."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Akkor jelennek meg, ha egy film a végéig lejátszódott, és nem következik másik cím."
 
@@ -1798,8 +1843,11 @@ msgstr "Minden médianézetet szűrő módban indít."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Ennyi gombnyomás nélküli idő után indul, az első gomb leállítja. Lejátszás közben nem indul."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Leállítja az élő TV-t. A sorozatok főcímzenéjéhez (lásd a nézetek beállításait) ez szükséges."
+msgid "Stop live TV."
+msgstr "Leállítja az élő TV-t."
+
+msgid "Stop playback?"
+msgstr "Leállítja a lejátszást?"
 
 msgid "Storage"
 msgstr "Tárhely"
@@ -1965,6 +2013,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "A háttér azokat a színeket kapja, amelyeket a szerver a cím képében talált."
 
+msgid "The list of your titles looks like this."
+msgstr "Így néz ki a címek listája."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "%s helyi tokenje eltárolva."
@@ -2069,6 +2120,9 @@ msgstr "Utána megáll."
 
 msgid "There are no favourites yet."
 msgstr "Még nincsenek kedvencek."
+
+msgid "There are no images to remove."
+msgstr "Nincs törölhető kép."
 
 msgid "There are no lyrics for this song."
 msgstr "Ehhez a dalhoz nincs dalszöveg."
@@ -2199,8 +2253,8 @@ msgstr "Home-felhasználók használata?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "PIN-védelem a plex.tv felhasználóra való visszaváltáshoz?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Akkor használja, ha m1v-videók a hátterek. Ekkor a sorozatok főcímzenéje, a gyorsgörgetés és a nézetekben az élő TV ki van kapcsolva."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Akkor használja, ha m1v-videók a hátterek. Ekkor a főcímzene, a gyorsgörgetés és a nézetekben az élő TV ki van kapcsolva."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Akkor használja, ha a Plex-szervert a beállításaiban védetté tette."
@@ -2292,6 +2346,9 @@ msgstr "Az útvonallal együtt, ha van, pl. my.server.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Ha nincs élő TV a menük mögött, a képernyő mindig elsötétül."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "A főmenü kihagyásával, amely ekkor a szerver menüjének utolsó pontja."
+
 msgid "Without this option we just print to console."
 msgstr "E nélkül az üzenetek csak a konzolon jelennek meg."
 
@@ -2323,6 +2380,9 @@ msgstr "kinézet szerint"
 
 msgid "ask"
 msgstr "kérdezzen rá"
+
+msgid "ask first, then stop playback"
+msgstr "előbb kérdez, majd leállítja a lejátszást"
 
 msgid "automatically"
 msgstr "automatikusan"
@@ -2549,6 +2609,9 @@ msgstr "kisebb szöveg"
 
 msgid "stop playback, return to library"
 msgstr "lejátszás leállítása, vissza a könyvtárhoz"
+
+msgid "the main film, without menus"
+msgstr "a főfilm, menük nélkül"
 
 msgid "turn filter mode off"
 msgstr "szűrő mód kikapcsolása"
