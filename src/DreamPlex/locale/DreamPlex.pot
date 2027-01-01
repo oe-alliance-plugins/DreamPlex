@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,6 +79,9 @@ msgid " >> DNS"
 msgstr ""
 
 msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr ""
+
+msgid " >> Exit closes DreamPlex"
 msgstr ""
 
 msgid " >> IP"
@@ -191,7 +194,7 @@ msgstr ""
 msgid "1 minute"
 msgstr ""
 
-#, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr ""
 
@@ -243,6 +246,9 @@ msgstr ""
 msgid "> Cover while music is playing"
 msgstr ""
 
+msgid "> DVD folders on the network drives"
+msgstr ""
+
 msgid "> Debug Mode"
 msgstr ""
 
@@ -282,7 +288,13 @@ msgstr ""
 msgid "> Menus in 3D with 3D films"
 msgstr ""
 
+msgid "> OK also shows the description"
+msgstr ""
+
 msgid "> Play Themes in TV Shows"
+msgstr ""
+
+msgid "> Play themes of films"
 msgstr ""
 
 msgid "> Player Temp Path"
@@ -343,6 +355,9 @@ msgid "> Skip the credits"
 msgstr ""
 
 msgid "> Skip the intro"
+msgstr ""
+
+msgid "> Slide show: time for each photo"
 msgstr ""
 
 msgid "> Start with Filtermode"
@@ -423,6 +438,9 @@ msgstr ""
 
 #, python-format
 msgid ">> Size of line %d"
+msgstr ""
+
+msgid ">> Theme videos"
 msgstr ""
 
 msgid ">> Times with seconds"
@@ -678,6 +696,9 @@ msgstr ""
 msgid "Choose the audio track"
 msgstr ""
 
+msgid "Choose the skin"
+msgstr ""
+
 msgid "Choose the subtitles"
 msgstr ""
 
@@ -744,6 +765,9 @@ msgid "Currently Enabled"
 msgstr ""
 
 msgid "DNS"
+msgstr ""
+
+msgid "DVD player with the menus"
 msgstr ""
 
 msgid "Date"
@@ -1022,6 +1046,9 @@ msgstr ""
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr ""
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr ""
+
 msgid "Info:"
 msgstr ""
 
@@ -1229,6 +1256,9 @@ msgid ""
 "Press exit to return."
 msgstr ""
 
+msgid "No preview"
+msgstr ""
+
 msgid "No rating"
 msgstr ""
 
@@ -1262,6 +1292,12 @@ msgid "Nothing to do here."
 msgstr ""
 
 msgid "Nothing was found."
+msgstr ""
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr ""
+
+msgid "OK shows the skins with a preview."
 msgstr ""
 
 msgid "OK: skip the credits"
@@ -1306,6 +1342,9 @@ msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr ""
 
 msgid "Only .ts and .m2ts"
+msgstr ""
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
 msgstr ""
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
@@ -1409,6 +1448,9 @@ msgid "Playlists"
 msgstr ""
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr ""
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
 msgstr ""
 
 msgid "Plays tv show themes automatically."
@@ -1697,6 +1739,9 @@ msgstr ""
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr ""
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr ""
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr ""
 
@@ -1775,7 +1820,10 @@ msgstr ""
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr ""
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgid "Stop live TV."
+msgstr ""
+
+msgid "Stop playback?"
 msgstr ""
 
 msgid "Storage"
@@ -1923,6 +1971,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr ""
 
+msgid "The list of your titles looks like this."
+msgstr ""
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr ""
@@ -2011,6 +2062,9 @@ msgid "Then it stands still."
 msgstr ""
 
 msgid "There are no favourites yet."
+msgstr ""
+
+msgid "There are no images to remove."
 msgstr ""
 
 msgid "There are no lyrics for this song."
@@ -2129,7 +2183,7 @@ msgstr ""
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr ""
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
 msgstr ""
 
 msgid "Use this if you secured your plex server in the settings."
@@ -2222,6 +2276,9 @@ msgstr ""
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr ""
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr ""
+
 msgid "Without this option we just print to console."
 msgstr ""
 
@@ -2250,6 +2307,9 @@ msgid "as in the skin"
 msgstr ""
 
 msgid "ask"
+msgstr ""
+
+msgid "ask first, then stop playback"
 msgstr ""
 
 msgid "automatically"
@@ -2476,6 +2536,9 @@ msgid "smaller text"
 msgstr ""
 
 msgid "stop playback, return to library"
+msgstr ""
+
+msgid "the main film, without menus"
 msgstr ""
 
 msgid "turn filter mode off"

@@ -29,7 +29,7 @@ from socket import gethostbyname
 from sys import version_info
 from threading import Lock
 from time import monotonic
-from urllib.parse import quote, quote_plus, urljoin
+from urllib.parse import quote, quote_plus, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as etree
 
@@ -40,7 +40,7 @@ from .DP_MediaLibrary import MediaLibrary
 from .DP_MenuEntries import getPlugin, Plugin
 from .DP_PlexExtras import PlexExtras
 from .DP_PlexRequests import PlexRequests
-from .DPH_Common import callOnMainLoop, getMilliseconds, getPlexHeader, getSslContext, printl2 as printl
+from .DPH_Common import callOnMainLoop, getMilliseconds, getPlexHeader, getSslContext, printl2 as printl, revokeCacheFiles
 from .DPH_Relay import relays
 
 PLEXTV_SERVER = "plex.tv"
@@ -194,7 +194,9 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 			return self.getMenuOfAccount() if isAnswered and myFilter is None else []
 
 		if summerizeServers and usesPlexTv and not serverFilterActive:
-			return self.getServersOfSections(entries, myFilter)
+			servers = self.getServersOfSections(entries, myFilter)
+			if len(servers) > 1:  # else there is nothing to choose
+				return servers
 
 		fullList = []
 		address = None
@@ -450,6 +452,7 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 				(_("By Genre"), "genre", "secondary", None),
 				(_("By Year"), "year", "secondary", None),
 				(_("By Decade"), "decade", "secondary", None),
+				(_("By Folder"), "folder", None, None),
 				(_("More filters..."), "moreFilters", "menu", None),
 				(_("Sorted by..."), "sortedBy", "menu", None),
 				(_("Search..."), "search?type=1", "prompt", None),
@@ -706,6 +709,9 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 
 			fullList.append(self.getFullListEntry(entryData, url))
 
+		if urlsplit(url).path.endswith("/folder"):  # "By Folder" and each folder in it
+			fullList.sort(key=lambda x: (x[1]["tagType"] != "Directory", self.getNameKey(x[0])))
+
 		return fullList, mediaContainer
 
 	#===========================================================================s
@@ -922,14 +928,27 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 		if xmlResponse is False:  # plex.tv out of reach, see getXmlTreeFromPlex()
 			return False
 
-		ip = self.getHostIp()
-		for server in xmlResponse.iterfind("Server"):
-			# whole addresses: 192.168.1.1 is not the server at 192.168.1.10
-			if ip in [x.strip() for x in server.get("localAddresses", "").split(",")]:
-				return server.get("accessToken", False)
+		ip, servers = self.getHostIp(), xmlResponse.findall("Server")
+		# whole addresses: 192.168.1.1 is not the server at 192.168.1.10
+		server = next((x for x in servers if ip in [y.strip() for y in x.get("localAddresses", "").split(",")]), None)
+		if server is None:  # from outside it has another address
+			server = next((x for x in servers if x.get("machineIdentifier") and x.get("machineIdentifier") == self.g_serverConfig.machineIdentifier.value), None)
+		if server is not None:
+			return server.get("accessToken", False)
 
 		printl(f"none of the servers of the account is at {ip}", self, "W")
 		return False
+
+	def forgetAccount(self):
+		"""
+		Before another account signs in. What was kept of the last one goes before the
+		new token: its libraries were shown to the other user, and its marks for watched.
+		"""
+		settings = self.g_serverConfig
+		for item in (settings.myplexToken, settings.myplexLocalToken, settings.myplexCurrentHomeUser, settings.myplexCurrentHomeUserAccessToken):
+			item.value = ""
+		settings.myplexCurrentHomeUserId.value = 0
+		revokeCacheFiles()
 
 	def getNewMyPlexToken(self):
 		"""
@@ -989,12 +1008,17 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 		# the settings can change while plex.tv answers, or go back to what they
 		# were: the token of one account is not stored with the user of another
 		if (settings.myplexUsername.value, settings.myplexPassword.value) == (self.g_myplex_username, self.g_myplex_password):
-			settings.myplexTokenUsername.value = self.g_myplex_username
-			settings.myplexTokenUsername.save()
-			settings.myplexToken.value = token
-			settings.myplexToken.save()
-			settings.myplexId.value = myId
-			settings.myplexId.save()
+			self.storeAccount(token, self.g_myplex_username, myId)
+
+	def storeAccount(self, token, username, myId):
+		settings = self.g_serverConfig
+		if settings.myplexTokenUsername.value.lower() not in ("", username.lower()):
+			self.forgetAccount()
+		for item, value in ((settings.myplexToken, token), (settings.myplexTokenUsername, username), (settings.myplexId, myId)):
+			item.value = value
+		# all of it, also what was forgotten: EXIT takes back what is not saved
+		for item in (settings.myplexToken, settings.myplexTokenUsername, settings.myplexId, settings.myplexLocalToken, settings.myplexCurrentHomeUser, settings.myplexCurrentHomeUserAccessToken, settings.myplexCurrentHomeUserId):
+			item.save()
 
 	def getStreamDataById(self, server, myId, loadExtraData=False):
 		printl("Gather media stream info", self, "I")
@@ -1458,6 +1482,9 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 			return None
 
 		return "append-transcode-target-codec(type=videoProfile&context=streaming&protocol=hls&videoCodec=hevc)"
+
+	def getAddressOfSource(self, url):
+		return super().getAddressOfSource(url) if "/library/parts/" in url else ""  # a trailer from the internet is no file of the server
 
 	def transcode(self, myID, url, soundOnly=False):
 		server = self.getServerFromURL(url)

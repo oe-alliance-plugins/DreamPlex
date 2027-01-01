@@ -27,8 +27,8 @@ class SkinMaker:
 		for path, x, names in walk(folder):
 			for name in (x for x in names if x.endswith(".png")):
 				source = join(path, name)
-				hasPalette = Image.open(source).mode == "P"
-				optimize(source, level=4, strip=StripChunks.safe(), grayscale_reduction=False, color_type_reduction=not hasPalette)
+				keepsMode = Image.open(source).mode in ("P", "RGB")  # the ground of Glass is RGB on purpose
+				optimize(source, level=4, strip=StripChunks.safe(), grayscale_reduction=False, color_type_reduction=not keepsMode)
 
 
 if __name__ == "__main__":

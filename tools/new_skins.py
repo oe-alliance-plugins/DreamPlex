@@ -165,7 +165,7 @@ class Carousel:
 		images = f"{BOX}/{self.NAME}/images"
 		skin = read("default_FHD", "skin.xml")
 		pictures = (1450, 150, 350, 350)
-		side = [picture(f"{DEFAULT}/images/background.png", (0, 0, 1920, 1080), 'transparent="1"', -2), area((0, 64, 500, 1016), "background20"), '    <panel name="clockpanel" />', '    <panel name="Title" />']
+		side = [picture(f"{DEFAULT}/images/background.png", (0, 0, 1920, 1080), layer=-2), area((0, 64, 500, 1016), "background20"), '    <panel name="clockpanel" />', '    <panel name="Title" />']
 		selection = f"{images}/focus_list.svg"
 		main = side + [
 			listbox("menu", (20, 90, 460, 960), 80, 32, row(460, 80), selection, 'enableWrapAround="1"'),
@@ -525,7 +525,7 @@ class Blockbuster(Glass):
 
 	def getViews(self, old):
 		title = '    <widget source="Title" render="Label" position="20,12" size="490,46" zPosition="4" font="OpenSans; 28" valign="center" noWrap="1" foregroundColor="grey" backgroundColor="background" transparent="1" />'
-		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -5), area((527, 0, 3, 1026), self.LINE, 1), area((530, 744, 1390, 2), self.LINE, 1), title, label("title", (548, 6, 1000, 52), 32, "bernstein", 'halign="left" valign="center" noWrap="1"')]
+		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), layer=-5), area((527, 0, 3, 1026), self.LINE, 1), area((530, 744, 1390, 2), self.LINE, 1), title, label("title", (548, 6, 1000, 52), 32, "bernstein", 'halign="left" valign="center" noWrap="1"')]
 		large += self.getBlock(old, 66, (1450, 316, 274, 411), [(1832, 120 + x * 110) for x in range(5)])
 		large += [f'    <widget name="{x}" position="542,64" size="1200,675" zPosition="{y}" backgroundColor="{z}" />' for x, y, z in (("backdrop", -3, "background40"), ("stillPicture", -30, "background-pig"), ("miniTv", -4, "background-pig"))]
 		small = self.getColumn(527, 660, 1026) + [area((530, 744, 1390, 282), self.PANEL, -1), area((0, 1026, 1920, 54), self.PANEL, -1), area((0, 0, 1920, 64), self.PANEL, -1), area((530, 744, 1390, 2), self.LINE, 1), label("title", (22, 6, 1500, 52), 34, "bernstein", 'halign="left" valign="center" noWrap="1"')]
@@ -673,7 +673,7 @@ class BlackDon(Glass):
 		return [f'    <widget name="{name}" position="{x},{y}" size="{width},{height}" zPosition="{layer}" backgroundColor="{color}" />' for name, layer, color in (("backdrop", -3, "background40"), ("stillPicture", -30, "background-pig"), ("miniTv", -4, "background-pig"))]
 
 	def getViews(self, old):
-		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -5), picture(f"{self.images}/screen.png", (850, 474, 920, 535), layer=1)] + self.getHead(0)
+		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), layer=-5), picture(f"{self.images}/screen.png", (850, 474, 920, 535), layer=1)] + self.getHead(0)
 		large += self.getBlock(old, ((30, 98, 770, 550), (66, 690, 220, 330), (850, 98, 1040), (850, 190, 1040, 264), ((320,), 686, 480, 10), (1832, 530, 104)))
 		large += self.getCounts(30, 648) + self.getPictures((870, 494, 880, 495))
 		small = [area((0, 600, 1920, 480), "#28000000", -1), area((0, 600, 1920, 2), self.LINE, 1), area((40, 644, 690, 1), self.LINE, 1)]
@@ -890,7 +890,7 @@ class BlueLine(Glass):
 		return [picture(f"{self.images}/keys.svg", (0, 1016, 1920, 64), "", 0)] + getFooter(30, 292, (1019, 58), 21, "foreground", 1818) + [label(f"L{x}", (1806 + x * 20, 1036, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 
 	def getMenu(self, entries, rows):
-		ground = picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)
+		ground = picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), layer=-3)
 		symbols = [menuPicture(f"{self.images}/{name}.png", kind, (1070, 176, 480, 480)) for name, kind in entries]
 		return [ground] + self.getHead(0) + [picture(f"{self.images}/column.svg", (0, 86, 700, 994), "", -2)] + rows + symbols
 
@@ -972,7 +972,7 @@ class BlueLine(Glass):
 		channel = """    <widget source="session.CurrentService" render="Label" position="30,318" size="360,36" zPosition="4" font="OpenSans; 22" halign="center" valign="center" noWrap="1" foregroundColor="grey" backgroundColor="background" transparent="1">
       <convert type="ServiceName">Name</convert>
     </widget>"""
-		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -5), picture(f"{self.images}/veil.svg", (0, 0, 1920, 1080), layer=-2)] + self.getHead(0)
+		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), layer=-5), picture(f"{self.images}/veil.svg", (0, 0, 1920, 1080), layer=-2)] + self.getHead(0)
 		large += [picture(f"{self.images}/window.svg", window, "", 1), channel] + frame((29, 109, 362, 206), self.LINE) + frame((29, 365, 362, 541), self.LINE)
 		rows = (430, 250, 790, 728)
 		large += self.getLines(rows, 52) + self.getBlock(old, (rows, 52), (31, 367, 358, 537), (430, 96, 790), (1270, 700, 620, 290), (((1270, 620),), 190, 44, 11), (1270, 100, 40), (430, 204, 790)) + self.getPictures(window)
@@ -1100,7 +1100,7 @@ class Modern(BlueLine):
 
 	def getMenu(self, entries, rows):
 		symbols = [menuPicture(f"{self.images}/{name}.svg", kind, (1055, 132, 480, 480)) for name, kind in entries]
-		return [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)] + self.getHead(0) + [self.getPanel("menu", 30, 92), self.getPanel("stage", 700, 92)] + rows + symbols
+		return [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), layer=-3)] + self.getHead(0) + [self.getPanel("menu", 30, 92), self.getPanel("stage", 700, 92)] + rows + symbols
 
 	def getMenus(self):
 		main, server = BlueLine.getMenus(self)
@@ -1207,7 +1207,7 @@ class Stream(Modern):
 
 	def getMenu(self, entries, rows):
 		symbols = [menuPicture(f"{self.images}/{name}.svg", kind, (1035, 150, 480, 480)) for name, kind in entries]
-		return [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)] + self.getHead(0) + rows + symbols
+		return [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), layer=-3)] + self.getHead(0) + rows + symbols
 
 	def getMenus(self):
 		main = self.getMenu(ENTRIES_MAIN, [listbox("menu", (50, 130, 560, 896), 64, 32, row(560, 64, 34), f"{self.images}/focus_list.svg", 'enableWrapAround="1"')])

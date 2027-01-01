@@ -158,6 +158,9 @@
 	</map>
 
 	<map context="DPS_TitleInfo">
+		<key id="KEY_OK" mapto="okPressed" flags="m" />
+		<key id="KEY_OK" mapto="okReleased" flags="b" />
+		<key id="KEY_ENTER" mapto="close" flags="m" />
 		<key id="KEY_INFO" mapto="close" flags="m" />
 		<key id="KEY_EPG" mapto="close" flags="m" />
 	</map>

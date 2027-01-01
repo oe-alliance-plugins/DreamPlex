@@ -92,7 +92,7 @@ class SkinLook:
 		isSmall = False
 		if pictures:
 			picture = pictures[0]
-			parts.append(f'<ePixmap pixmap="{picture.get("pixmap")}" position="0,0" size="{width},{height}" scale="1" zPosition="-3" />')
+			parts.append(f'<ePixmap pixmap="{picture.get("pixmap")}" position="0,0" size="{width},{height}" alphatest="blend" scale="1" zPosition="-3" />')
 			content = next((self.getBox(x) for x in template.iter("widget") if x.get("name") == "content"), None)
 			isSmall = bool(content) and content[0] > width // 5
 			if isSmall:  # the picture has a frame for a small list

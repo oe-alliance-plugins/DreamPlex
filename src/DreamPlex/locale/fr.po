@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -82,6 +82,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> activer le renommage des sous-titres en mode local direct"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit ferme DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -193,7 +196,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minute"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % correspond à la plus grande taille possible."
 
@@ -245,6 +248,9 @@ msgstr "> Compte à rebours avant le titre suivant"
 msgid "> Cover while music is playing"
 msgstr "> Pochette pendant la lecture de musique"
 
+msgid "> DVD folders on the network drives"
+msgstr "> Dossiers DVD sur les lecteurs réseau"
+
 msgid "> Debug Mode"
 msgstr "> Mode débogage"
 
@@ -284,8 +290,14 @@ msgstr "> Menu d'un serveur"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menus en 3D avec les films 3D"
 
+msgid "> OK also shows the description"
+msgstr "> OK affiche aussi la description"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Jouer la bande sonore dans les séries TV"
+
+msgid "> Play themes of films"
+msgstr "> Jouer la bande sonore des films"
 
 msgid "> Player Temp Path"
 msgstr "> Chemin du dossier temporaire du lecteur"
@@ -346,6 +358,9 @@ msgstr "> Passer le générique de fin"
 
 msgid "> Skip the intro"
 msgstr "> Passer l'intro"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Diaporama : durée de chaque photo"
 
 msgid "> Start with Filtermode"
 msgstr "> Démarrer avec le mode filtres"
@@ -426,6 +441,9 @@ msgstr ">> Image sur l'afficheur"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Taille de la ligne %d"
+
+msgid ">> Theme videos"
+msgstr ">> Vidéos de thème"
 
 msgid ">> Times with seconds"
 msgstr ">> Temps avec secondes"
@@ -683,6 +701,9 @@ msgstr "Vérifier si les lecteurs, les programmes, les dossiers et les serveurs 
 msgid "Choose the audio track"
 msgstr "Choisir la piste audio"
 
+msgid "Choose the skin"
+msgstr "Choisir le skin"
+
 msgid "Choose the subtitles"
 msgstr "Choisir les sous-titres"
 
@@ -758,6 +779,9 @@ msgstr "Actuellement activé"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "lecteur DVD avec les menus"
 
 msgid "Date"
 msgstr "Date"
@@ -1043,6 +1067,9 @@ msgstr "Dans les listes, seules l'heure et la date s'affichent, le reste nécess
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "Dans le menu d'un serveur : ce que vous avez commencé et les nouveautés. Pour tous les styles de menu ; avec « comme dans le thème », seulement si le thème a la place pour cela."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "Dans le lecteur : d'abord la barre d'infos, avec le OK suivant la description et la distribution, puis rien."
+
 msgid "Info:"
 msgstr "Info:"
 
@@ -1257,6 +1284,9 @@ msgstr ""
 "\n"
 "Appuyez sur Exit pour revenir."
 
+msgid "No preview"
+msgstr "Pas d'aperçu"
+
 msgid "No rating"
 msgstr "Aucune note"
 
@@ -1291,6 +1321,12 @@ msgstr "Rien à faire ici."
 
 msgid "Nothing was found."
 msgstr "Aucun résultat."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK ou lecture démarre et arrête le diaporama pendant l'affichage d'une photo."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK affiche les skins avec un aperçu."
 
 msgid "OK: skip the credits"
 msgstr "OK : passer le générique de fin"
@@ -1335,6 +1371,9 @@ msgstr "Seulement %s libres. Supprimez des images enregistrées ou choisissez un
 
 msgid "Only .ts and .m2ts"
 msgstr "Seulement .ts et .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Seulement pour un DVD que le récepteur trouve par les correspondances du serveur. Le serveur convertit tous les autres."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Uniquement si le serveur l'a détecté. Un serveur Plex nécessite pour cela un Plex Pass."
@@ -1438,6 +1477,9 @@ msgstr "Playlists"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Lit les flux avec le lecteur choisi. Pour un seul titre, le choix se trouve dans le menu."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Joue la bande sonore d'un film quand le curseur reste dessus, si le serveur en a une."
 
 msgid "Plays tv show themes automatically."
 msgstr "Joue automatiquement les thèmes de l'émission TV."
@@ -1727,6 +1769,9 @@ msgstr "Affiche la liste des utilisateurs à l'ouverture de ce serveur. Sans cho
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Affiche le titre sélectionné et celui en cours de lecture, avec l'affiche sur les grands afficheurs. Si désactivé, le thème de l'afficheur décide."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Affiche dans les listes la vidéo de thème d'un titre à la place de l'arrière-plan. Seulement de Jellyfin et Emby, et pas dans tous les skins."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Les affiche quand un film a été lu jusqu'à la fin et qu'aucun autre titre ne suit."
 
@@ -1805,8 +1850,11 @@ msgstr "Démarrer avec le mode filtre sur n’importe quel média."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Démarre après ce délai sans appui sur une touche, la première touche l'arrête. Pas pendant la lecture."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Arrête la télé en direct. La bande sonore des séries TV (paramètres des vues) en a besoin."
+msgid "Stop live TV."
+msgstr "Arrête la télé en direct."
+
+msgid "Stop playback?"
+msgstr "Arrêter la lecture ?"
 
 msgid "Storage"
 msgstr "Stockage"
@@ -1972,6 +2020,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Le fond prend les couleurs que le serveur a trouvées dans l'image du titre."
 
+msgid "The list of your titles looks like this."
+msgstr "Voici à quoi ressemble la liste de vos titres."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Le jeton local de %s est enregistré."
@@ -2076,6 +2127,9 @@ msgstr "Ensuite, il reste immobile."
 
 msgid "There are no favourites yet."
 msgstr "Il n'y a pas encore de favoris."
+
+msgid "There are no images to remove."
+msgstr "Il n'y a aucune image à supprimer."
 
 msgid "There are no lyrics for this song."
 msgstr "Il n'y a pas de paroles pour ce morceau."
@@ -2206,8 +2260,8 @@ msgstr "Utiliser les utilisateurs domestiques?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Utilisez Pinprotection pour revenir à plex.tv utilisateur?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "À utiliser si vous avez des vidéos m1v comme arrière-plans. La bande sonore des séries TV, le défilement rapide et la télé en direct dans les vues sont alors désactivés."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "À utiliser si vous avez des vidéos m1v comme arrière-plans. La bande sonore, le défilement rapide et la télé en direct dans les vues sont alors désactivés."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Utilisez-le si vous avez sécurisé votre serveur Plex dans les paramètres."
@@ -2299,6 +2353,9 @@ msgstr "Avec le chemin s'il y en a un, p. ex. mon.serveur.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Sans télé en direct derrière les menus, l'écran devient toujours noir."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Sans passer par le menu principal, qui est alors la dernière entrée du menu de ce serveur."
+
 msgid "Without this option we just print to console."
 msgstr "Sans cette option, nous venons l’imprimer sur la console."
 
@@ -2330,6 +2387,9 @@ msgstr "comme dans le thème"
 
 msgid "ask"
 msgstr "demander"
+
+msgid "ask first, then stop playback"
+msgstr "demander d'abord, puis arrêter la lecture"
 
 msgid "automatically"
 msgstr "automatiquement"
@@ -2556,6 +2616,9 @@ msgstr "texte plus petit"
 
 msgid "stop playback, return to library"
 msgstr "arrêter la lecture, retour à la bibliothèque"
+
+msgid "the main film, without menus"
+msgstr "le film principal, sans menus"
 
 msgid "turn filter mode off"
 msgstr "désactiver mode filtre"

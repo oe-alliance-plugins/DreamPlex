@@ -66,6 +66,9 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 	LIST_FIELDS = "Overview,Genres,Studios,MediaSources,SortName,OfficialRating,CommunityRating,ProductionYear,Taglines,RecursiveItemCount,ChildCount,ParentId"
 	TITLE_FIELDS = f"{LIST_FIELDS},People,ProductionLocations,OriginalTitle,Chapters,DateCreated"
 
+	# one level of the folders. A folder may hold photos too, those have a list of their own
+	FOLDER_VALUES = {"SortBy": "IsFolder,SortName", "ExcludeItemTypes": "Photo"}
+
 	ON_DECK, NEW = "/DreamPlex/onDeck", "/DreamPlex/recentlyAdded"  # lists of several requests, no server knows these
 
 	machineIdentifier = None
@@ -412,6 +415,7 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 		if data["type"] == "movie":
 			menu.insert(3, (_("Recently Released"), "newest", {"SortBy": "PremiereDate,SortName", "SortOrder": "Descending"}, {}))
 			menu.insert(7, (_("By Decade"), "decade", None, {}))
+			menu.insert(8, (_("By Folder"), "folder", {**self.FOLDER_VALUES, "Recursive": "", "IncludeItemTypes": ""}, {}))
 		return menu
 
 	def getLocalMenu(self, name, data):
@@ -492,7 +496,20 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			items = self.getLatest(limit)
 		else:
 			items = self.getItems(url, limit)
+			if items and "IsFolder" in parse_qs(urlsplit(url).query).get("SortBy", [""])[0]:
+				items = self.sortFolder(items)
 		return self.getRowsOfItems(items or [], nextViewMode, currentViewMode, switchMedias)
+
+	def sortFolder(self, items):
+		"""
+		Folders first, the servers do not agree on that, then by name. Seasons,
+		episodes and tracks keep the order of the server.
+		"""
+		def getKey(item):
+			return not item.get("IsFolder"), self.getNameKey(item.get("Name") or "") if byName else []
+
+		byName = all(x.get("Type") in ("Folder", "Movie", "Video", "MusicVideo") for x in items)
+		return sorted(items, key=getKey)
 
 	def getRowsOfItems(self, items, nextViewMode, currentViewMode, switchMedias=False):
 		rows = [self.getRow(x, nextViewMode, currentViewMode, switchMedias) for x in items if x.get("Id")]
@@ -577,8 +594,8 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			unseen = user.get("UnplayedItemCount")
 			unseen = (0 if user.get("Played") else count) if unseen is None else unseen
 			data.update({"leafCount": str(count), "viewedLeafCount": str(max(0, count - unseen)), "childCount": text(item.get("ChildCount"))})
-			if kind == "show":
-				data["theme"] = number
+		if kind in ("movie", "show"):
+			data["theme"] = number  # whether there is one is only known when it is asked for
 
 		for name in ("duration", "year", "rating", "contentRating", "genre", "childCount"):
 			if not data.get(name, True):
@@ -600,7 +617,9 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			url = self.getItemsUrl(ParentId=number, SortBy="ParentIndexNumber,IndexNumber,SortName", Fields=self.LIST_FIELDS)
 		elif kind == "playlist":
 			url = self.getUrl(f"/Playlists/{number}/Items", UserId=self.userId, Fields=self.LIST_FIELDS)
-		elif kind in ("Folder", "collection"):
+		elif kind == "Folder":
+			url = self.getItemsUrl(ParentId=number, Fields=self.LIST_FIELDS, **self.FOLDER_VALUES)
+		elif kind == "collection":
 			url = self.getItemsUrl(ParentId=number, SortBy="SortName", Fields=self.LIST_FIELDS)
 		else:
 			url = ""

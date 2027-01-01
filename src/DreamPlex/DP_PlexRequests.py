@@ -55,13 +55,13 @@ class PlexRequests:
 		"""@return: list of versions as in getMediaOptionsToPlay()"""
 		return self.getMediaOptionsToPlay(data["ratingKey"], self.getAddress(data["server"], f"/library/metadata/{data['ratingKey']}"), myType="Video", loadExtraData=True)[1]
 
-	def getThemeUrl(self, data):
-		"""@return: address of the music of a show for the player"""
-		return f"{self.getAddress(data['server'], data['theme'])}{self.get_aTokenForServer(data['server']) or ''}"
+	def getTheme(self, data, withVideo=False):
+		"""@return: address of the music or the video of a film or a show for the player, "" without one, and whether it is a video"""
+		return f"{self.getAddress(data['server'], data['theme'])}{self.get_aTokenForServer(data['server']) or ''}", False  # Plex has no videos
 
 	# playback
 
-	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None):
+	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None, hasFailed=False):
 		"""Timeline report the server builds its "now playing" entry from.
 
 		Without `identifier` and `X-Plex-Session-Identifier` the server still

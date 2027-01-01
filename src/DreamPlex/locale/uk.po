@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Перейменовувати субтитри в режимі Напряму локально"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit закриває DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -188,7 +191,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 хвилина"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % - найбільший розмір, який уміщується."
 
@@ -240,6 +243,9 @@ msgstr "> Зворотний відлік до наступного відео"
 msgid "> Cover while music is playing"
 msgstr "> Обкладинка під час відтворення музики"
 
+msgid "> DVD folders on the network drives"
+msgstr "> Папки DVD на мережевих дисках"
+
 msgid "> Debug Mode"
 msgstr "> Режим налагодження"
 
@@ -279,8 +285,14 @@ msgstr "> Меню сервера"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Меню у 3D під час перегляду 3D-фільмів"
 
+msgid "> OK also shows the description"
+msgstr "> OK показує й опис"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Відтворювати теми серіалів"
+
+msgid "> Play themes of films"
+msgstr "> Відтворювати теми фільмів"
 
 msgid "> Player Temp Path"
 msgstr "> Тимчасова папка плеєра"
@@ -341,6 +353,9 @@ msgstr "> Пропускати титри"
 
 msgid "> Skip the intro"
 msgstr "> Пропускати заставку"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Слайд-шоу: час для кожного фото"
 
 msgid "> Start with Filtermode"
 msgstr "> Запускати в режимі фільтра"
@@ -421,6 +436,9 @@ msgstr ">> Зображення на дисплеї"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Розмір рядка %d"
+
+msgid ">> Theme videos"
+msgstr ">> Тематичні відео"
 
 msgid ">> Times with seconds"
 msgstr ">> Час із секундами"
@@ -678,6 +696,9 @@ msgstr "Перевірити готовність плеєрів, програм
 msgid "Choose the audio track"
 msgstr "Вибрати аудіодоріжку"
 
+msgid "Choose the skin"
+msgstr "Вибір скіна"
+
 msgid "Choose the subtitles"
 msgstr "Вибрати субтитри"
 
@@ -753,6 +774,9 @@ msgstr "Зараз увімкнено"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-програвач з меню"
 
 msgid "Date"
 msgstr "Дата"
@@ -1038,6 +1062,9 @@ msgstr "У списках показуються лише час і дата, д
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "У меню сервера: що ви почали дивитися та що нового. Для всіх видів меню; за «як у скіні» лише якщо в скіні є для цього місце."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "У плеєрі: спершу інфопанель, за наступним OK опис і актори, потім нічого."
+
 msgid "Info:"
 msgstr "Інфо:"
 
@@ -1252,6 +1279,9 @@ msgstr ""
 "\n"
 "Натисніть EXIT, щоб повернутися."
 
+msgid "No preview"
+msgstr "Немає попереднього перегляду"
+
 msgid "No rating"
 msgstr "Немає оцінки"
 
@@ -1286,6 +1316,12 @@ msgstr "Тут нічого робити не потрібно."
 
 msgid "Nothing was found."
 msgstr "Нічого не знайдено."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK або відтворення запускає й зупиняє слайд-шоу, поки показано фото."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK показує скіни з попереднім переглядом."
 
 msgid "OK: skip the credits"
 msgstr "OK: пропустити титри"
@@ -1330,6 +1366,9 @@ msgstr "Вільно лише %s. Видаліть збережені зобра
 
 msgid "Only .ts and .m2ts"
 msgstr "Лише .ts і .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Лише для DVD, які ресивер знаходить за зіставленнями сервера. Усі інші перетворює сервер."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Лише якщо сервер знайшов це місце. Серверу Plex для цього потрібен Plex Pass."
@@ -1433,6 +1472,9 @@ msgstr "Плейлисти"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Відтворює потоки у вибраному плеєрі. Для окремого відео плеєр можна вибрати в меню."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Відтворює музичну тему фільму, коли курсор залишається на ньому, якщо вона є на сервері."
 
 msgid "Plays tv show themes automatically."
 msgstr "Автоматично відтворює музичні теми серіалів."
@@ -1722,6 +1764,9 @@ msgstr "Показує список користувачів під час ві�
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Показує вибране та відтворюване відео, на великих дисплеях із постером. Якщо вимкнено, вигляд визначає скін дисплея."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Показує у списках тематичне відео замість фону. Лише з Jellyfin та Emby і не в кожному скіні."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "З'являється, якщо фільм переглянуто до кінця й після нього нічого не йде."
 
@@ -1800,8 +1845,11 @@ msgstr "Відкривати будь-який список у режимі фі
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Вмикається, якщо за цей час не натиснуто жодної кнопки, перше натискання її вимикає. Не під час відтворення."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Зупиняє ТБ. Це потрібно для тем серіалів (див. налаштування виглядів)."
+msgid "Stop live TV."
+msgstr "Зупиняє ТБ."
+
+msgid "Stop playback?"
+msgstr "Зупинити відтворення?"
 
 msgid "Storage"
 msgstr "Пам'ять"
@@ -1967,6 +2015,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Фон отримує кольори, які сервер знайшов у зображенні фільму."
 
+msgid "The list of your titles looks like this."
+msgstr "Так виглядає список ваших фільмів."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Локальний токен %s збережено."
@@ -2071,6 +2122,9 @@ msgstr "Потім вона зупиняється."
 
 msgid "There are no favourites yet."
 msgstr "У вибраному поки нічого немає."
+
+msgid "There are no images to remove."
+msgstr "Немає зображень для видалення."
 
 msgid "There are no lyrics for this song."
 msgstr "Для цієї пісні немає тексту."
@@ -2201,8 +2255,8 @@ msgstr "Використовувати користувачів Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Запитувати PIN-код для повернення до користувача plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Використовуйте, якщо фони є у вигляді відео m1v. Теми серіалів, швидке прокручування й ТБ у списках тоді вимкнено."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Використовуйте, якщо фони є у вигляді відео m1v. Музичні теми, швидке прокручування й ТБ у списках тоді вимкнено."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Використовуйте, якщо сервер Plex захищено в налаштуваннях."
@@ -2294,6 +2348,9 @@ msgstr "Зі шляхом, якщо він є, наприклад my.server.net/
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Без ТБ за меню екран завжди стає чорним."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Без переходу через головне меню: тоді воно — останній пункт у меню цього сервера."
+
 msgid "Without this option we just print to console."
 msgstr "Без цієї опції повідомлення виводяться лише в консоль."
 
@@ -2325,6 +2382,9 @@ msgstr "як у скіні"
 
 msgid "ask"
 msgstr "запитувати"
+
+msgid "ask first, then stop playback"
+msgstr "спершу запитати, потім зупинити відтворення"
 
 msgid "automatically"
 msgstr "автоматично"
@@ -2551,6 +2611,9 @@ msgstr "менший текст"
 
 msgid "stop playback, return to library"
 msgstr "зупинити, повернутися до бібліотеки"
+
+msgid "the main film, without menus"
+msgstr "основний фільм без меню"
 
 msgid "turn filter mode off"
 msgstr "вимкнути режим фільтра"

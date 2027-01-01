@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Gi undertekster nytt navn i modusen Direkte lokalt"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit lukker DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -186,7 +189,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minutt"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % er så stort som det er plass til."
 
@@ -238,6 +241,9 @@ msgstr "> Nedtelling til neste tittel"
 msgid "> Cover while music is playing"
 msgstr "> Omslag mens musikk spilles"
 
+msgid "> DVD folders on the network drives"
+msgstr "> DVD-mapper på nettverksstasjonene"
+
 msgid "> Debug Mode"
 msgstr "> Feilsøkingsmodus"
 
@@ -277,8 +283,14 @@ msgstr "> Servermeny"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menyer i 3D ved 3D-filmer"
 
+msgid "> OK also shows the description"
+msgstr "> OK viser også beskrivelsen"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Spill temamusikk for serier"
+
+msgid "> Play themes of films"
+msgstr "> Spill temamusikk for filmer"
 
 msgid "> Player Temp Path"
 msgstr "> Spillerens temp-mappe"
@@ -339,6 +351,9 @@ msgstr "> Hopp over rulleteksten"
 
 msgid "> Skip the intro"
 msgstr "> Hopp over introen"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Lysbildefremvisning: tid for hvert bilde"
 
 msgid "> Start with Filtermode"
 msgstr "> Start i filtermodus"
@@ -419,6 +434,9 @@ msgstr ">> Bilde på displayet"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Størrelse på linje %d"
+
+msgid ">> Theme videos"
+msgstr ">> Temavideoer"
 
 msgid ">> Times with seconds"
 msgstr ">> Tider med sekunder"
@@ -676,6 +694,9 @@ msgstr "Kontroller om spillerne, programmene, mappene og serverne er klare, og i
 msgid "Choose the audio track"
 msgstr "Velg lydspor"
 
+msgid "Choose the skin"
+msgstr "Velg skin"
+
 msgid "Choose the subtitles"
 msgstr "Velg undertekster"
 
@@ -751,6 +772,9 @@ msgstr "Slått på for øyeblikket"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-spiller med menyene"
 
 msgid "Date"
 msgstr "Dato"
@@ -1036,6 +1060,9 @@ msgstr "I lister vises bare tid og dato, de andre krever en tittel som spilles."
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "I menyen til en server: det du har begynt på, og det som er nytt. For alle menytyper, men med 'som i skinnet' bare hvis skinnet har plass til det."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "I spilleren: først infolinjen, med neste OK beskrivelse og medvirkende, deretter ingenting."
+
 msgid "Info:"
 msgstr "Info:"
 
@@ -1250,6 +1277,9 @@ msgstr ""
 "\n"
 "Trykk på EXIT for å gå tilbake."
 
+msgid "No preview"
+msgstr "Ingen forhåndsvisning"
+
 msgid "No rating"
 msgstr "Ingen vurdering"
 
@@ -1284,6 +1314,12 @@ msgstr "Det er ingenting å gjøre her."
 
 msgid "Nothing was found."
 msgstr "Fant ingenting."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK eller avspilling starter og stopper lysbildefremvisningen mens et bilde vises."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK viser skins med en forhåndsvisning."
 
 msgid "OK: skip the credits"
 msgstr "OK: hopp over rulleteksten"
@@ -1328,6 +1364,9 @@ msgstr "Bare %s er ledig. Slett lagrede bilder eller velg en annen mappe."
 
 msgid "Only .ts and .m2ts"
 msgstr "Bare .ts og .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Bare for en DVD som mottakeren finner via serverens tilordninger. Alle andre konverteres av serveren."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Kun hvis serveren har funnet stedet. En Plex-server krever Plex Pass for det."
@@ -1431,6 +1470,9 @@ msgstr "Spillelister"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Spiller av strømmer med den valgte spilleren. For en enkelt tittel finnes valget i menyen."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Spiller temamusikken til en film når markøren blir stående på den, hvis serveren har en."
 
 msgid "Plays tv show themes automatically."
 msgstr "Spiller temamusikken til serier automatisk."
@@ -1720,6 +1762,9 @@ msgstr "Viser brukerlisten når denne serveren åpnes. Uten et valg åpnes den i
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Viser den valgte tittelen og det som spilles, på store displayer med plakat. Av overlater det til displayets skin."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Viser temavideoen til en tittel i listene i stedet for bakgrunnen. Bare fra Jellyfin og Emby, og ikke i alle skins."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Vises når en film er spilt til slutten og ingen annen tittel følger."
 
@@ -1798,8 +1843,11 @@ msgstr "Starter alle medievisninger i filtermodus."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Starter etter denne tiden uten tastetrykk, den første tasten avslutter den. Ikke under avspilling."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Stopper direkte-TV. Temamusikken for serier, se innstillingene for visningene, krever dette."
+msgid "Stop live TV."
+msgstr "Stopper direkte-TV."
+
+msgid "Stop playback?"
+msgstr "Stoppe avspillingen?"
 
 msgid "Storage"
 msgstr "Lagring"
@@ -1965,6 +2013,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Bakgrunnen får fargene som serveren har funnet i bildet til tittelen."
 
+msgid "The list of your titles looks like this."
+msgstr "Slik ser listen over titlene dine ut."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "Det lokale tokenet for %s er lagret."
@@ -2069,6 +2120,9 @@ msgstr "Deretter står den stille."
 
 msgid "There are no favourites yet."
 msgstr "Det finnes ingen favoritter ennå."
+
+msgid "There are no images to remove."
+msgstr "Det finnes ingen bilder å slette."
 
 msgid "There are no lyrics for this song."
 msgstr "Det finnes ingen tekst til denne sangen."
@@ -2199,8 +2253,8 @@ msgstr "Bruke Home-brukere?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Kreve PIN-kode for å bytte tilbake til plex.tv-brukeren?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Bruk dette hvis du har m1v-videoer som bakgrunner. Temamusikk for serier, hurtigrulling og direkte-TV i visningene er da slått av."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Bruk dette hvis du har m1v-videoer som bakgrunner. Temamusikk, hurtigrulling og direkte-TV i visningene er da slått av."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Bruk dette hvis Plex-serveren din krever pålogging."
@@ -2292,6 +2346,9 @@ msgstr "Med banen hvis det finnes en, f.eks. min.server.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Uten direkte-TV bak menyene blir skjermen alltid svart."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Uten veien om hovedmenyen, som da er det siste punktet i menyen til denne serveren."
+
 msgid "Without this option we just print to console."
 msgstr "Uten dette alternativet vises meldingene bare i konsollen."
 
@@ -2323,6 +2380,9 @@ msgstr "som i skinnet"
 
 msgid "ask"
 msgstr "spør"
+
+msgid "ask first, then stop playback"
+msgstr "spør først, stopp så avspillingen"
 
 msgid "automatically"
 msgstr "automatisk"
@@ -2549,6 +2609,9 @@ msgstr "mindre tekst"
 
 msgid "stop playback, return to library"
 msgstr "stopp avspillingen, tilbake til biblioteket"
+
+msgid "the main film, without menus"
+msgstr "hovedfilmen uten menyer"
 
 msgid "turn filter mode off"
 msgstr "slå av filtermodus"

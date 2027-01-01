@@ -16,7 +16,7 @@ Client for Plex, Jellyfin and Emby on Enigma2: browse the libraries of your serv
 
 **Key features**
 - **Servers:** Plex by IP address, DNS name or plex.tv account (sign in with a code), Plex Home users included; Jellyfin and Emby by address, with name and password, an API key, Quick Connect (Jellyfin) or Emby Connect
-- **Playback:** streamed, transcoded by the server (picture and sound or the sound only) or direct from a network share; skip intro and credits, chapters, countdown to the next title
+- **Playback:** streamed, transcoded by the server (picture and sound or the sound only) or direct from a network share; DVDs with their menus and Blu-rays from a network share or converted by Jellyfin and Emby; skip intro and credits, chapters, countdown to the next title
 - **Views:** lists, covers, poster wall in three sizes with title pages, banners, filters, search, collections, playlists, photos with slide show, "On Deck" and resume
 - **Remote control:** the Plex app can send media to the receiver
 - **Skins:** default, BlueMod, YouPlex (blue, green, purple, red), Plex Experience, Plexi, Blockbuster, BlackDon, BlueLine, Elegance, Modern, Stream, Carousel and Glass, each fits HD, FHD and WQHD

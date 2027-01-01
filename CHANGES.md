@@ -1,6 +1,41 @@
 DreamPlex
 =========
 
+V 3.0.2
+==========
+* films and home videos can be opened by folder, sorted by name in each folder
+* the time for each photo of the slide show can be set
+* LCD4linux finds the poster of the title that is playing without a setting of its own (/tmp/.cover)
+* other plugins such as LCD4linux can ask the player for title, position and length (nowPlaying in DP_PlayerExtras.py); enigma2 only estimates the length of .ts files from the network
+* DVD and Blu-ray as an image or a folder: where the receiver has them mounted (mappings of the server) the DVD player of enigma2 with the menus of the disc or the plugin BlurayPlayer plays them, also with "Streamed"
+* the folder of a DVD on a network drive of the receiver (mappings of the server): its main film is played from there to its end, with jumps, resume point, chapters and the shape of the picture from the disc, without a conversion; the menus of the disc can be chosen in the settings instead
+* the folder of a DVD starts sooner: the places for the jumps come from the disc's own list of times instead of about a thousand looks into the film
+* Jellyfin and Emby: all other DVDs and Blu-rays are converted by the server, whatever playback type is set
+* "use for Mapping" also finds the folder of a DVD or Blu-ray
+* the player shows the speed in front of the title while it winds
+* plex.tv: another account in the settings of a server replaces the one before; its libraries were still shown, as its tokens stayed
+* plex.tv: the token for a server at home is fetched by itself when the settings are saved
+* plex.tv: the list of the servers is left out when there is only one
+* option: EXIT closes DreamPlex in the menu of a server with autostart, without the way over the main menu
+* EXIT in the player takes the info bar away first, whatever it is set to
+* OK hides the info bar of the player again, it came back as soon as the key was released; in a pause OK goes on without opening it
+* the info bar no longer comes back when the description is closed
+* options: EXIT in the player asks before it stops the playback; OK shows the info bar, the description and nothing one after the other
+* two servers with the same name no longer show the pictures of each other
+* the settings show a preview of the skins: OK on "Used Skin"
+* all skins: nothing of the screen before shows through when a receiver does not draw the background
+* Emby: a title without a known length that could not be played is no longer marked as watched
+* Emby: trailers, extras and theme music of the server stayed black or silent, it was asked for a file that it does not know
+* trailers and extras in AV1 and VP9 are converted by the server, they were always sent as they are
+* trailers and extras have their own length in the player, and a message when the server can not send them
+* another skin frees the pictures of the one before, the background could be missing after some changes
+* the picture of the VIDEO key is also shown when the trailers come from YouTube
+* theme music also for films, and in the views with covers and posters; Jellyfin and Emby: theme videos in place of the backdrop. Off at first, see the settings for the views; they no longer need "Stop Live TV on startup"
+* winding: a pause at 2x or 4x no longer starts the title all over again, the remote control answers at 8x and backwards, and the winding stops before the end of the title, also of a converted one
+* a jump that would go behind the end of a title stops just before it, the picture stayed black or the title did not count as watched
+* players of ServiceApp: several jumps in a row add up, and winding a converted title ends before its end
+* "delete Media" says when there is no picture to delete, and leaves those of other titles alone
+
 V 3.0.1
 ==========
 * a message instead of a black picture when the server refuses a title or can not read its file; such a title is not marked as watched and keeps its position

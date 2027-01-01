@@ -291,6 +291,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 	useHomeUsers = False
 	authenticated = False
 	source = None  # the entry this one is a copy of
+	firstToken = None  # of plex.tv, as it was when the screen was opened
 
 	# what waits for an answer. In the class: a closed screen has no attributes
 	# of its own any more, and that answer finds this one
@@ -369,6 +370,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			self.currentId = self.current.id.value
 			printl(f"currentId: {self.currentId}", self, "D")
 
+		self.firstToken = self.current.myplexToken.value
 		self.cfglist = []
 		ConfigListScreen.__init__(self, self.cfglist, session, on_change=self.settingChanged)
 
@@ -456,6 +458,8 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_(" > State"), self.current.state, _("Toggle state to on/off to show this server in the list or not.")))
 		self.cfglist.append(getConfigListEntry(_(" > Autostart"), self.current.autostart, _("Enter this server automatically on startup.")))
+		if self.current.autostart.value:
+			self.cfglist.append(getConfigListEntry(_(" >> Exit closes DreamPlex"), self.current.exitClosesPlugin, _("Without the way over the main menu, which is then the last entry in the menu of this server.")))
 		self.cfglist.append(getConfigListEntry(_(" > Name"), self.current.name, _("Simply a name for better overview")))
 		self.cfglist.append(getConfigListEntry(_(" > Trailer"), self.current.loadExtraData, _("What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it).")))
 
@@ -660,21 +664,58 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			printl("still asking, leaving ...", self, "D")
 			return
 
+		if self.isPlex() and self.usesPlexTv():
+			self.checkForOtherAccount()
 		plexInstance = self.openLibrary()
 		if not self.isPlex():
 			self.ask(plexInstance.checkAccount, self.onAccountChecked)
 			return
 
 		usesPlexTv = self.current.connectionType.value == "2"
+		needsLocalToken = self.current.localAuth.value and not self.current.accessToken.value.strip()
 
 		def work():
 			if usesPlexTv:
-				return plexInstance.getSharedServerForPlexUser()
+				return plexInstance.getSharedServerForPlexUser(), None
+
+			# a server takes the token of the account itself only from its owner
+			localToken = signInError = None
+			if needsLocalToken:
+				plexInstance.signIn()  # only if there is no token yet
+				if plexInstance.serverConfig_myplexToken:
+					localToken = plexInstance.getPlexUserTokenForLocalServerAuthentication()
+				else:
+					signInError = plexInstance.lastError
+			if localToken:
+				plexInstance.setAccessTokenHeader(plexInstance.g_currentServer, localToken)
 
 			url = f"{plexInstance.http}://{plexInstance.g_host}:{plexInstance.serverConfig_port}"
-			return plexInstance.getXmlTreeFromUrl(url)
+			xmlResponse = plexInstance.getXmlTreeFromUrl(url)
+			plexInstance.lastError = plexInstance.lastError or signInError  # the request to the server forgets it
+			return xmlResponse, localToken
 
-		self.ask(work, lambda xmlResponse, error: self.onServerAsked(plexInstance, xmlResponse, error))
+		def onAnswer(result, error):
+			xmlResponse, localToken = result or (False, None)
+			if localToken:
+				self.current.myplexLocalToken.value = localToken
+			self.onServerAsked(plexInstance, xmlResponse, error)
+
+		self.ask(work, onAnswer)
+
+	def checkForOtherAccount(self):
+		"""
+		With only the name changed the token stayed the one of the account before, and with
+		another token the one for the server at home did: the libraries were still those of the other user.
+		"""
+		current, token = self.current, self.current.myplexToken.value
+		username, owner = current.myplexUsername.value, current.myplexTokenUsername.value
+		isEntered = self.firstToken is not None and token not in ("", self.firstToken)
+		if isEntered or (token and username and owner and username.lower() != owner.lower()):
+			self.plexInstance = self.openLibrary()
+			self.plexInstance.forgetAccount()
+			if isEntered:  # by hand: whose one it is only the user knows
+				current.myplexToken.value, current.myplexTokenUsername.value = token, username
+				self.firstToken = token
 
 	def onServerAsked(self, plexInstance, xmlResponse, error):
 		answered = error is None and xmlResponse is not False
@@ -881,21 +922,20 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 
 	def storeAccount(self, account):
 		if account:
-			for item, value in (
-				(self.current.myplexToken, account["token"]),
-				(self.current.myplexTokenUsername, account["username"]),
-				(self.current.myplexUsername, account["username"]),
-				(self.current.myplexId, account["id"])
-			):
-				item.value = value
-				item.save()
+			self.openLibrary().storeAccount(account["token"], account["username"], account["id"])
+			self.current.myplexUsername.value = account["username"]
+			self.current.myplexUsername.save()
+			self.firstToken = account["token"]
 			if self.current.connectionType.value != "2":
 				self.current.localAuth.value = True  # the server at home takes the account too
 		return account is not None
 
 	def onTokenAsked(self, token, error):
 		if token:
-			self.session.openWithCallback(self.saveNow, MessageBox, _("Signed in to plex.tv as %s.") % self.current.myplexTokenUsername.value, MessageBox.TYPE_INFO)
+			self.firstToken = token
+			# once more for a server at home, which wants a token of its own
+			onClosed = self.saveNow if self.current.connectionType.value == "2" else lambda *answer: self.keySave()
+			self.session.openWithCallback(onClosed, MessageBox, _("Signed in to plex.tv as %s.") % self.current.myplexTokenUsername.value, MessageBox.TYPE_INFO)
 		else:
 			self.session.openWithCallback(self.saveNow, MessageBox, self.getSignInError(error), MessageBox.TYPE_INFO)
 

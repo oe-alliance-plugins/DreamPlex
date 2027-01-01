@@ -46,11 +46,14 @@ config.plugins.dreamplex.showInExtensions = ConfigYesNo()
 config.plugins.dreamplex.showFilter = ConfigYesNo(default=True)
 config.plugins.dreamplex.autoLanguage = ConfigYesNo()
 config.plugins.dreamplex.playTheme = ConfigYesNo()
+config.plugins.dreamplex.playThemeMovies = ConfigYesNo()
+config.plugins.dreamplex.themeVideos = ConfigYesNo()
 config.plugins.dreamplex.showUnSeenCounts = ConfigYesNo()
 config.plugins.dreamplex.fastScroll = ConfigYesNo()
 config.plugins.dreamplex.liveTvInViews = ConfigYesNo()
 config.plugins.dreamplex.rememberLibrary = ConfigYesNo(default=True)
 config.plugins.dreamplex.wholePicture = ConfigYesNo()
+config.plugins.dreamplex.dvdPlayer = ConfigSelection(default="film", choices=[("film", _("the main film, without menus")), ("menu", _("DVD player with the menus"))])
 config.plugins.dreamplex.musicCover = ConfigYesNo(default=True)
 config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
 config.plugins.dreamplex.menuLeft = ConfigYesNo()  # no longer set, it was the only style to choose
@@ -98,12 +101,14 @@ config.plugins.dreamplex.showDetailsInListDetailType = ConfigSelection(default="
 config.plugins.dreamplex.boxName = ConfigText(default="DreamPlex", visible_width=50, fixed_size=False)
 config.plugins.dreamplex.lcd4linux = ConfigYesNo()
 config.plugins.dreamplex.clientIdentifier = ConfigText()  # how plex.tv and the servers know this receiver, made at the first use
-config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", _("Nothing")), ("1", _("stop playback, return to library")), ("2", _("search library while playing"))])
+config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", _("Nothing")), ("1", _("stop playback, return to library")), ("3", _("ask first, then stop playback")), ("2", _("search library while playing"))])
+config.plugins.dreamplex.okShowsInfo = ConfigYesNo()
 
 skipChoices = [("0", _("off")), ("1", _("ask")), ("2", _("automatically"))]
 config.plugins.dreamplex.skipIntro = ConfigSelection(default="1", choices=skipChoices)
 config.plugins.dreamplex.skipCredits = ConfigSelection(default="1", choices=skipChoices)
 config.plugins.dreamplex.nextTitleCountdown = ConfigSelection(default="0", choices=[("0", _("off"))] + [(str(x), _("%d seconds") % x) for x in (5, 10, 15, 20, 30)])
+config.plugins.dreamplex.photoSeconds = ConfigSelection(default="6", choices=[(str(x), _("%d seconds") % x) for x in (3, 4, 5, 6, 8, 10, 15, 20, 30, 60)])
 config.plugins.dreamplex.playerService = ConfigSelection(default="4097", choices=[("4097", _("Default")), ("5001", "ServiceApp gstplayer"), ("5002", "ServiceApp exteplayer3"), ("5002dts", _("exteplayer3 only for DTS and TrueHD"))])
 
 config.plugins.dreamplex.skinfolderpath = ConfigDirectory(default=defaultSkinsFolderPath)
@@ -145,6 +150,7 @@ def initServerEntryConfig():
 		config.plugins.dreamplex.Entries[i].id.value = max(usedIds) + 1
 	config.plugins.dreamplex.Entries[i].state = ConfigYesNo(default=True)
 	config.plugins.dreamplex.Entries[i].autostart = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].exitClosesPlugin = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].name = ConfigText(default=defaultName, visible_width=50, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].serverKind = ConfigSelection(default="plex", choices=[("plex", "Plex"), ("jellyfin", "Jellyfin"), ("emby", "Emby")])
 	config.plugins.dreamplex.Entries[i].connectionType = ConfigSelection(default="0", choices=[("0", _("IP")), ("1", _("DNS")), ("2", _("plex.tv"))])

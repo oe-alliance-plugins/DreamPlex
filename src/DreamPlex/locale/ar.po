@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,9 @@ msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> إعادة تسمية ملفات الترجمة في الوضع المحلي المباشر"
+
+msgid " >> Exit closes DreamPlex"
+msgstr " >> الخروج يغلق DreamPlex"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -194,7 +197,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "دقيقة واحدة"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % هو أكبر حجم يتسع له المكان."
 
@@ -246,6 +249,9 @@ msgstr "> العد التنازلي للعنوان التالي"
 msgid "> Cover while music is playing"
 msgstr "> الغلاف أثناء تشغيل الموسيقى"
 
+msgid "> DVD folders on the network drives"
+msgstr "> مجلدات DVD على محركات الشبكة"
+
 msgid "> Debug Mode"
 msgstr "> وضع تصحيح الأخطاء"
 
@@ -285,8 +291,14 @@ msgstr "> قائمة الخادم"
 msgid "> Menus in 3D with 3D films"
 msgstr "> قوائم 3D مع أفلام 3D"
 
+msgid "> OK also shows the description"
+msgstr "> زر OK يعرض الوصف أيضًا"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> تشغيل موسيقى المسلسلات"
+
+msgid "> Play themes of films"
+msgstr "> تشغيل موسيقى الأفلام"
 
 msgid "> Player Temp Path"
 msgstr "> المجلد المؤقت للمشغل"
@@ -347,6 +359,9 @@ msgstr "> تخطي شارة النهاية"
 
 msgid "> Skip the intro"
 msgstr "> تخطي المقدمة"
+
+msgid "> Slide show: time for each photo"
+msgstr "> عرض الشرائح: مدة كل صورة"
 
 msgid "> Start with Filtermode"
 msgstr "> البدء بوضع التصفية"
@@ -427,6 +442,9 @@ msgstr ">> الصورة على شاشة العرض"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> حجم السطر %d"
+
+msgid ">> Theme videos"
+msgstr ">> فيديوهات الموسيقى الرئيسية"
 
 msgid ">> Times with seconds"
 msgstr ">> الأوقات مع الثواني"
@@ -684,6 +702,9 @@ msgstr "التحقق من جاهزية المشغلات والبرامج وال�
 msgid "Choose the audio track"
 msgstr "اختيار مسار الصوت"
 
+msgid "Choose the skin"
+msgstr "اختيار المظهر"
+
 msgid "Choose the subtitles"
 msgstr "اختيار الترجمة"
 
@@ -759,6 +780,9 @@ msgstr "مفعل حاليا"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "مشغل DVD مع القوائم"
 
 msgid "Date"
 msgstr "التاريخ"
@@ -1044,6 +1068,9 @@ msgstr "يظهر في القوائم الوقت والتاريخ فقط، أما
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "في قائمة الخادم: ما بدأت مشاهدته وما هو جديد. لكل أشكال القائمة، أما مع «كما في السمة» فقط إذا كان في السمة مكان لذلك."
 
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "في المشغّل: أولاً شريط المعلومات، ثم مع ضغطة OK التالية الوصف والممثلون، ثم لا شيء."
+
 msgid "Info:"
 msgstr "معلومات:"
 
@@ -1258,6 +1285,9 @@ msgstr ""
 "\n"
 "اضغط EXIT للرجوع."
 
+msgid "No preview"
+msgstr "لا توجد معاينة"
+
 msgid "No rating"
 msgstr "بدون تقييم"
 
@@ -1292,6 +1322,12 @@ msgstr "لا يوجد ما يجب فعله هنا."
 
 msgid "Nothing was found."
 msgstr "لم يتم العثور على شيء."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "يبدأ الزر OK أو زر التشغيل عرض الشرائح ويوقفه أثناء عرض صورة."
+
+msgid "OK shows the skins with a preview."
+msgstr "يعرض زر OK المظاهر مع معاينة."
 
 msgid "OK: skip the credits"
 msgstr "OK: تخطي شارة النهاية"
@@ -1336,6 +1372,9 @@ msgstr "المساحة الحرة %s فقط. احذف الصور المخزنة 
 
 msgid "Only .ts and .m2ts"
 msgstr "فقط ‎.ts و ‎.m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "فقط لأقراص DVD التي يجدها جهاز الاستقبال عبر تعيينات الخادم. يقوم الخادم بتحويل كل ما عداها."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "فقط إذا عثر الخادم على الموضع. يحتاج خادم Plex إلى Plex Pass لذلك."
@@ -1439,6 +1478,9 @@ msgstr "قوائم التشغيل"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "يشغل البث بالمشغل المختار. ويمكن الاختيار لعنوان واحد من القائمة."
+
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "يشغل موسيقى الفيلم عندما يبقى المؤشر عليه، إذا كانت متوفرة على الخادم."
 
 msgid "Plays tv show themes automatically."
 msgstr "يشغل موسيقى المسلسلات تلقائيا."
@@ -1728,6 +1770,9 @@ msgstr "يعرض قائمة المستخدمين عند فتح هذا الخاد
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "يعرض العنوان المحدد والعنوان قيد التشغيل، مع الملصق على شاشات العرض الكبيرة. عند الإيقاف يترك الأمر لسمة شاشة العرض."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "يعرض فيديو العنوان في القوائم بدلا من الخلفية. فقط من Jellyfin وEmby، وليس في كل سكين."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "تظهر عند انتهاء الفيلم حتى آخره وعدم وجود عنوان آخر بعده."
 
@@ -1806,8 +1851,11 @@ msgstr "بدء كل قائمة وسائط بوضع التصفية."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "تبدأ بعد هذه المدة دون ضغط أي زر، وينهيها أول زر. لا تعمل أثناء التشغيل."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "يوقف البث المباشر. موسيقى المسلسلات (انظر إعدادات العرض) تحتاج إلى ذلك."
+msgid "Stop live TV."
+msgstr "يوقف البث المباشر."
+
+msgid "Stop playback?"
+msgstr "هل تريد إيقاف التشغيل؟"
 
 msgid "Storage"
 msgstr "التخزين"
@@ -1973,6 +2021,9 @@ msgstr ""
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "تأخذ الخلفية الألوان التي وجدها الخادم في صورة العنوان."
 
+msgid "The list of your titles looks like this."
+msgstr "هكذا تبدو قائمة عناوينك."
+
 #, python-format
 msgid "The local token of %s is stored."
 msgstr "تم حفظ رمز الوصول المحلي للمستخدم %s."
@@ -2077,6 +2128,9 @@ msgstr "بعد ذلك يتوقف عن الحركة."
 
 msgid "There are no favourites yet."
 msgstr "لا توجد مفضلة بعد."
+
+msgid "There are no images to remove."
+msgstr "لا توجد صور لحذفها."
 
 msgid "There are no lyrics for this song."
 msgstr "لا توجد كلمات لهذه الأغنية."
@@ -2207,8 +2261,8 @@ msgstr "هل تريد استخدام مستخدمي Home؟"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "هل يطلب رمز PIN للرجوع إلى مستخدم plex.tv؟"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات. عندها تتوقف موسيقى المسلسلات والتمرير السريع والبث المباشر في القوائم."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات. عندها تتوقف موسيقى العناوين والتمرير السريع والبث المباشر في القوائم."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "استخدمه إذا كان خادم Plex محميا في إعداداته."
@@ -2300,6 +2354,9 @@ msgstr "مع المسار إن وجد، مثل: my.server.net/jellyfin"
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "بدون البث المباشر خلف القوائم تصبح الشاشة سوداء دائما."
 
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "دون المرور بالقائمة الرئيسية، التي تصبح عندها آخر عنصر في قائمة هذا الخادم."
+
 msgid "Without this option we just print to console."
 msgstr "بدون هذا الخيار تظهر الرسائل في وحدة التحكم فقط."
 
@@ -2331,6 +2388,9 @@ msgstr "كما في السمة"
 
 msgid "ask"
 msgstr "سؤال"
+
+msgid "ask first, then stop playback"
+msgstr "السؤال أولاً ثم إيقاف التشغيل"
 
 msgid "automatically"
 msgstr "تلقائيا"
@@ -2557,6 +2617,9 @@ msgstr "خط أصغر"
 
 msgid "stop playback, return to library"
 msgstr "إيقاف التشغيل والرجوع إلى المكتبة"
+
+msgid "the main film, without menus"
+msgstr "الفيلم الرئيسي بدون قوائم"
 
 msgid "turn filter mode off"
 msgstr "إيقاف وضع التصفية"
